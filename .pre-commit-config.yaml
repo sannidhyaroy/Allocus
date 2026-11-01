@@ -28,6 +28,14 @@ repos:
 
   - repo: local
     hooks:
+      - id: spotless
+        name: java format (spotless)
+        entry: sh -c 'cd simulation && ./mvnw -q spotless:check'
+        language: system
+        stages: [pre-commit]
+        files: ^simulation/.*\.java$
+        pass_filenames: false
+
       # GitHub truncates longer titles. fixup!, amend! and squash! commits are folded away by autosquash.
       - id: commit-title-length
         name: commit title at most 72 characters
