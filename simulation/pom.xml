@@ -73,6 +73,23 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.6.1</version>
             </plugin>
+
+            <!--
+                Not bound to any phase, so compiling and testing never load it. `spotless:apply` and `spotless:check` run
+                on the Java that runs Maven, which has to be 17 or newer; the JDK 8 toolchain is not involved.
+            -->
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>3.10.4</version>
+                <configuration>
+                    <java>
+                        <palantirJavaFormat>
+                            <version>2.103.0</version>
+                        </palantirJavaFormat>
+                    </java>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
