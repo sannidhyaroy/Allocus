@@ -37,6 +37,14 @@ repos:
           case "$title" in fixup!*|amend!*|squash!*) exit 0 ;; esac;
           [ "${#title}" -le 72 ] || { echo "Commit title has ${#title} characters; keep it at 72 or fewer."; exit 1; }' --
 
+      # Titles are lowercase, product names included. It only warns, and the script says why in its header.
+      - id: commit-title-lowercase
+        name: commit title is lowercase
+        language: system
+        stages: [commit-msg]
+        entry: sh tools/git-hooks/warn-title-capitals.sh
+        verbose: true
+
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0
     hooks:
