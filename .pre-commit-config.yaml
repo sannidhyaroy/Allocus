@@ -7,6 +7,7 @@
 default_install_hook_types:
   - pre-commit
   - commit-msg
+  - pre-push
 
 repos:
   # prek's own checks, written in Rust and bundled with it.
@@ -44,6 +45,15 @@ repos:
         stages: [commit-msg]
         entry: sh tools/git-hooks/warn-title-capitals.sh
         verbose: true
+
+      # Nothing unsigned leaves the machine: Allocus's commits are all signed.
+      - id: pushed-commits-signed
+        name: every pushed commit is signed
+        language: system
+        stages: [pre-push]
+        entry: sh tools/git-hooks/require-signed-commits.sh
+        pass_filenames: false
+        always_run: true
 
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0
