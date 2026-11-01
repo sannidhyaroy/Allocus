@@ -22,4 +22,28 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <plugins>
+            <!--
+                Compiles and tests with a JDK 8 found on the machine (IntelliJ's ~/.jdks, /usr/lib/jvm, SDKMAN and so
+                on), whichever Java runs Maven itself. CloudSim 5.0 targets Java 8.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-toolchains-plugin</artifactId>
+                <version>3.3.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>select-jdk-toolchain</goal>
+                        </goals>
+                        <configuration>
+                            <version>[1.8,1.9)</version>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>
