@@ -1,0 +1,62 @@
+### .gitignore template for Java ###
+# See https://raw.githubusercontent.com/github/gitignore/refs/heads/main/Java.gitignore
+
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+
+### End of .gitignore template for Java ###
+
+### .gitignore template for Maven ###
+# See https://raw.githubusercontent.com/github/gitignore/refs/heads/main/Maven.gitignore
+
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# https://maven.apache.org/tools/wrapper/#Usage_with_or_without_Binary_JAR
+.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse m2e generated files
+# Eclipse Core
+.project
+# JDT-specific (Eclipse Java Development Tools)
+.classpath
+
+### End of .gitignore template for Maven ###
+
+### Project-specific ###
+
+# IntelliJ IDEA project files
+#   IntelliJ rebuilds .idea/ from pom.xml whenever the folder is opened, and everything it holds is either derived from
+#   the pom or personal to one machine (the JDK name, window layout). Shared run configurations, if ever needed, live in
+#   .run/ instead, which is not ignored.
+.idea/
+
+### End of project-specific ###
