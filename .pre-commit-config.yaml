@@ -1,0 +1,46 @@
+# Git hooks, run through prek (https://github.com/j178/prek), a dev dependency pinned in uv.lock.
+# Once per clone: `uv run prek install`.
+#
+# Format and lint checks are local hooks: they run the project's own toolchain and download nothing. They are added
+# alongside the code they check. prek stashes unstaged changes first, so they check exactly what is being committed.
+
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+
+repos:
+  # prek's own checks, written in Rust and bundled with it.
+  - repo: builtin
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: check-toml
+      - id: check-yaml
+      - id: check-xml
+
+      # Commits here carry no co-author or tool-added trailers.
+      - id: check-commit-trailers
+        stages: [commit-msg]
+        args: [--deny=Co-authored-by, --deny=Claude-Session]
+
+  - repo: local
+    hooks:
+      # GitHub truncates longer titles. fixup!, amend! and squash! commits are folded away by autosquash.
+      - id: commit-title-length
+        name: commit title at most 72 characters
+        language: system
+        stages: [commit-msg]
+        entry: >-
+          sh -c 'title=$(head -n 1 "$1");
+          case "$title" in fixup!*|amend!*|squash!*) exit 0 ;; esac;
+          [ "${#title}" -le 72 ] || { echo "Commit title has ${#title} characters; keep it at 72 or fewer."; exit 1; }' --
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      # --force-scope rejects `feat: add x` in favour of `feat(simulation): add x`.
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [--force-scope]
