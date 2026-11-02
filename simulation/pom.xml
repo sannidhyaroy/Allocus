@@ -74,6 +74,22 @@
                 <version>3.6.1</version>
             </plugin>
 
+            <!-- `./mvnw compile exec:exec` runs Main with the JDK 8 toolchain's java, not the Java running Maven. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.4</version>
+                <configuration>
+                    <executable>java</executable>
+                    <toolchain>jdk</toolchain>
+                    <arguments>
+                        <argument>-classpath</argument>
+                        <classpath />
+                        <argument>com.thenoton.allocus.Main</argument>
+                    </arguments>
+                </configuration>
+            </plugin>
+
             <!--
                 Not bound to any phase, so compiling and testing never load it. `spotless:apply` and `spotless:check` run
                 on the Java that runs Maven, which has to be 17 or newer; the JDK 8 toolchain is not involved.
