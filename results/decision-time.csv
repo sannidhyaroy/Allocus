@@ -1,0 +1,1201 @@
+mix,load,seed,algorithm,requests,decision_microseconds
+balanced,0.6,1,Round Robin,35,1636.3
+balanced,0.6,1,First Fit,35,285.8
+balanced,0.6,1,Best Fit,35,607.5
+balanced,0.6,1,Resource-aware,35,847.4
+balanced,0.6,2,Round Robin,34,103.6
+balanced,0.6,2,First Fit,34,57.3
+balanced,0.6,2,Best Fit,34,106.4
+balanced,0.6,2,Resource-aware,34,150.6
+balanced,0.6,3,Round Robin,36,86.5
+balanced,0.6,3,First Fit,36,54.1
+balanced,0.6,3,Best Fit,36,110.5
+balanced,0.6,3,Resource-aware,36,155.0
+balanced,0.6,4,Round Robin,27,93.1
+balanced,0.6,4,First Fit,27,69.1
+balanced,0.6,4,Best Fit,27,74.8
+balanced,0.6,4,Resource-aware,27,59.4
+balanced,0.6,5,Round Robin,43,82.5
+balanced,0.6,5,First Fit,43,55.5
+balanced,0.6,5,Best Fit,43,96.3
+balanced,0.6,5,Resource-aware,43,68.4
+balanced,0.6,6,Round Robin,40,96.5
+balanced,0.6,6,First Fit,40,206.3
+balanced,0.6,6,Best Fit,40,188.9
+balanced,0.6,6,Resource-aware,40,104.1
+balanced,0.6,7,Round Robin,38,150.0
+balanced,0.6,7,First Fit,38,84.6
+balanced,0.6,7,Best Fit,38,90.4
+balanced,0.6,7,Resource-aware,38,69.8
+balanced,0.6,8,Round Robin,38,112.4
+balanced,0.6,8,First Fit,38,71.2
+balanced,0.6,8,Best Fit,38,125.2
+balanced,0.6,8,Resource-aware,38,100.2
+balanced,0.6,9,Round Robin,41,102.1
+balanced,0.6,9,First Fit,41,68.5
+balanced,0.6,9,Best Fit,41,118.1
+balanced,0.6,9,Resource-aware,41,95.2
+balanced,0.6,10,Round Robin,35,62.3
+balanced,0.6,10,First Fit,35,40.5
+balanced,0.6,10,Best Fit,35,90.3
+balanced,0.6,10,Resource-aware,35,61.8
+balanced,0.6,11,Round Robin,40,71.9
+balanced,0.6,11,First Fit,40,48.0
+balanced,0.6,11,Best Fit,40,104.4
+balanced,0.6,11,Resource-aware,40,68.3
+balanced,0.6,12,Round Robin,26,49.7
+balanced,0.6,12,First Fit,26,31.0
+balanced,0.6,12,Best Fit,26,65.4
+balanced,0.6,12,Resource-aware,26,44.9
+balanced,0.6,13,Round Robin,29,50.2
+balanced,0.6,13,First Fit,29,23.6
+balanced,0.6,13,Best Fit,29,57.3
+balanced,0.6,13,Resource-aware,29,35.9
+balanced,0.6,14,Round Robin,43,63.9
+balanced,0.6,14,First Fit,43,34.2
+balanced,0.6,14,Best Fit,43,84.2
+balanced,0.6,14,Resource-aware,43,41.6
+balanced,0.6,15,Round Robin,28,51.2
+balanced,0.6,15,First Fit,28,27.7
+balanced,0.6,15,Best Fit,28,61.2
+balanced,0.6,15,Resource-aware,28,25.1
+balanced,0.6,16,Round Robin,47,59.9
+balanced,0.6,16,First Fit,47,32.6
+balanced,0.6,16,Best Fit,47,126.7
+balanced,0.6,16,Resource-aware,47,45.6
+balanced,0.6,17,Round Robin,28,22.2
+balanced,0.6,17,First Fit,28,15.6
+balanced,0.6,17,Best Fit,28,46.8
+balanced,0.6,17,Resource-aware,28,28.5
+balanced,0.6,18,Round Robin,33,25.5
+balanced,0.6,18,First Fit,33,17.6
+balanced,0.6,18,Best Fit,33,29.5
+balanced,0.6,18,Resource-aware,33,31.3
+balanced,0.6,19,Round Robin,35,27.1
+balanced,0.6,19,First Fit,35,20.7
+balanced,0.6,19,Best Fit,35,30.9
+balanced,0.6,19,Resource-aware,35,31.6
+balanced,0.6,20,Round Robin,48,38.3
+balanced,0.6,20,First Fit,48,26.1
+balanced,0.6,20,Best Fit,48,39.2
+balanced,0.6,20,Resource-aware,48,43.9
+balanced,0.6,21,Round Robin,33,25.3
+balanced,0.6,21,First Fit,33,18.9
+balanced,0.6,21,Best Fit,33,29.3
+balanced,0.6,21,Resource-aware,33,32.2
+balanced,0.6,22,Round Robin,37,28.2
+balanced,0.6,22,First Fit,37,19.7
+balanced,0.6,22,Best Fit,37,30.9
+balanced,0.6,22,Resource-aware,37,36.6
+balanced,0.6,23,Round Robin,36,27.6
+balanced,0.6,23,First Fit,36,18.8
+balanced,0.6,23,Best Fit,36,31.4
+balanced,0.6,23,Resource-aware,36,34.9
+balanced,0.6,24,Round Robin,27,20.4
+balanced,0.6,24,First Fit,27,15.0
+balanced,0.6,24,Best Fit,27,25.1
+balanced,0.6,24,Resource-aware,27,27.7
+balanced,0.6,25,Round Robin,33,25.0
+balanced,0.6,25,First Fit,33,17.5
+balanced,0.6,25,Best Fit,33,28.0
+balanced,0.6,25,Resource-aware,33,34.7
+balanced,0.6,26,Round Robin,40,30.4
+balanced,0.6,26,First Fit,40,21.2
+balanced,0.6,26,Best Fit,40,45.6
+balanced,0.6,26,Resource-aware,40,40.4
+balanced,0.6,27,Round Robin,40,31.4
+balanced,0.6,27,First Fit,40,20.5
+balanced,0.6,27,Best Fit,40,32.3
+balanced,0.6,27,Resource-aware,40,38.0
+balanced,0.6,28,Round Robin,36,26.2
+balanced,0.6,28,First Fit,36,18.6
+balanced,0.6,28,Best Fit,36,30.8
+balanced,0.6,28,Resource-aware,36,35.0
+balanced,0.6,29,Round Robin,35,24.5
+balanced,0.6,29,First Fit,35,19.1
+balanced,0.6,29,Best Fit,35,27.9
+balanced,0.6,29,Resource-aware,35,33.3
+balanced,0.6,30,Round Robin,33,25.1
+balanced,0.6,30,First Fit,33,18.6
+balanced,0.6,30,Best Fit,33,30.2
+balanced,0.6,30,Resource-aware,33,31.7
+balanced,0.8,1,Round Robin,50,46.5
+balanced,0.8,1,First Fit,50,24.4
+balanced,0.8,1,Best Fit,50,38.4
+balanced,0.8,1,Resource-aware,50,52.3
+balanced,0.8,2,Round Robin,47,34.7
+balanced,0.8,2,First Fit,47,22.9
+balanced,0.8,2,Best Fit,47,35.2
+balanced,0.8,2,Resource-aware,47,40.2
+balanced,0.8,3,Round Robin,46,34.9
+balanced,0.8,3,First Fit,46,24.8
+balanced,0.8,3,Best Fit,46,35.8
+balanced,0.8,3,Resource-aware,46,43.4
+balanced,0.8,4,Round Robin,35,25.8
+balanced,0.8,4,First Fit,35,21.7
+balanced,0.8,4,Best Fit,35,30.3
+balanced,0.8,4,Resource-aware,35,33.9
+balanced,0.8,5,Round Robin,55,40.1
+balanced,0.8,5,First Fit,55,29.5
+balanced,0.8,5,Best Fit,55,37.7
+balanced,0.8,5,Resource-aware,55,48.1
+balanced,0.8,6,Round Robin,53,36.6
+balanced,0.8,6,First Fit,53,25.3
+balanced,0.8,6,Best Fit,53,34.0
+balanced,0.8,6,Resource-aware,53,46.5
+balanced,0.8,7,Round Robin,50,35.1
+balanced,0.8,7,First Fit,50,25.8
+balanced,0.8,7,Best Fit,50,34.9
+balanced,0.8,7,Resource-aware,50,47.5
+balanced,0.8,8,Round Robin,48,31.9
+balanced,0.8,8,First Fit,48,23.2
+balanced,0.8,8,Best Fit,48,36.1
+balanced,0.8,8,Resource-aware,48,40.8
+balanced,0.8,9,Round Robin,51,34.9
+balanced,0.8,9,First Fit,51,26.0
+balanced,0.8,9,Best Fit,51,32.3
+balanced,0.8,9,Resource-aware,51,43.5
+balanced,0.8,10,Round Robin,46,33.2
+balanced,0.8,10,First Fit,46,23.6
+balanced,0.8,10,Best Fit,46,35.6
+balanced,0.8,10,Resource-aware,46,40.3
+balanced,0.8,11,Round Robin,50,33.1
+balanced,0.8,11,First Fit,50,27.1
+balanced,0.8,11,Best Fit,50,37.3
+balanced,0.8,11,Resource-aware,50,45.0
+balanced,0.8,12,Round Robin,34,24.6
+balanced,0.8,12,First Fit,34,16.6
+balanced,0.8,12,Best Fit,34,24.9
+balanced,0.8,12,Resource-aware,34,29.0
+balanced,0.8,13,Round Robin,37,24.4
+balanced,0.8,13,First Fit,37,17.8
+balanced,0.8,13,Best Fit,37,26.8
+balanced,0.8,13,Resource-aware,37,36.4
+balanced,0.8,14,Round Robin,57,41.5
+balanced,0.8,14,First Fit,57,28.3
+balanced,0.8,14,Best Fit,57,40.9
+balanced,0.8,14,Resource-aware,57,47.2
+balanced,0.8,15,Round Robin,39,27.3
+balanced,0.8,15,First Fit,39,18.5
+balanced,0.8,15,Best Fit,39,32.3
+balanced,0.8,15,Resource-aware,39,31.3
+balanced,0.8,16,Round Robin,60,43.3
+balanced,0.8,16,First Fit,60,29.9
+balanced,0.8,16,Best Fit,60,42.8
+balanced,0.8,16,Resource-aware,60,50.9
+balanced,0.8,17,Round Robin,40,30.5
+balanced,0.8,17,First Fit,40,21.3
+balanced,0.8,17,Best Fit,40,32.7
+balanced,0.8,17,Resource-aware,40,35.9
+balanced,0.8,18,Round Robin,45,32.4
+balanced,0.8,18,First Fit,45,22.5
+balanced,0.8,18,Best Fit,45,34.9
+balanced,0.8,18,Resource-aware,45,37.6
+balanced,0.8,19,Round Robin,49,43.1
+balanced,0.8,19,First Fit,49,24.9
+balanced,0.8,19,Best Fit,49,37.0
+balanced,0.8,19,Resource-aware,49,39.9
+balanced,0.8,20,Round Robin,65,44.7
+balanced,0.8,20,First Fit,65,31.3
+balanced,0.8,20,Best Fit,65,39.8
+balanced,0.8,20,Resource-aware,65,49.6
+balanced,0.8,21,Round Robin,45,31.1
+balanced,0.8,21,First Fit,45,22.2
+balanced,0.8,21,Best Fit,45,31.0
+balanced,0.8,21,Resource-aware,45,38.5
+balanced,0.8,22,Round Robin,46,31.1
+balanced,0.8,22,First Fit,46,22.1
+balanced,0.8,22,Best Fit,46,31.6
+balanced,0.8,22,Resource-aware,46,38.7
+balanced,0.8,23,Round Robin,47,34.5
+balanced,0.8,23,First Fit,47,23.3
+balanced,0.8,23,Best Fit,47,41.6
+balanced,0.8,23,Resource-aware,47,50.8
+balanced,0.8,24,Round Robin,34,24.9
+balanced,0.8,24,First Fit,34,17.8
+balanced,0.8,24,Best Fit,34,30.4
+balanced,0.8,24,Resource-aware,34,31.8
+balanced,0.8,25,Round Robin,48,31.2
+balanced,0.8,25,First Fit,48,22.2
+balanced,0.8,25,Best Fit,48,31.4
+balanced,0.8,25,Resource-aware,48,53.3
+balanced,0.8,26,Round Robin,54,38.3
+balanced,0.8,26,First Fit,54,28.8
+balanced,0.8,26,Best Fit,54,40.5
+balanced,0.8,26,Resource-aware,54,47.7
+balanced,0.8,27,Round Robin,53,36.7
+balanced,0.8,27,First Fit,53,23.6
+balanced,0.8,27,Best Fit,53,40.1
+balanced,0.8,27,Resource-aware,53,45.8
+balanced,0.8,28,Round Robin,43,30.8
+balanced,0.8,28,First Fit,43,20.2
+balanced,0.8,28,Best Fit,43,31.9
+balanced,0.8,28,Resource-aware,43,39.0
+balanced,0.8,29,Round Robin,48,32.7
+balanced,0.8,29,First Fit,48,24.8
+balanced,0.8,29,Best Fit,48,31.6
+balanced,0.8,29,Resource-aware,48,42.8
+balanced,0.8,30,Round Robin,45,31.9
+balanced,0.8,30,First Fit,45,22.3
+balanced,0.8,30,Best Fit,45,38.5
+balanced,0.8,30,Resource-aware,45,38.2
+balanced,1.0,1,Round Robin,61,39.0
+balanced,1.0,1,First Fit,61,26.6
+balanced,1.0,1,Best Fit,61,37.5
+balanced,1.0,1,Resource-aware,61,44.1
+balanced,1.0,2,Round Robin,57,34.8
+balanced,1.0,2,First Fit,57,23.9
+balanced,1.0,2,Best Fit,57,36.6
+balanced,1.0,2,Resource-aware,57,41.3
+balanced,1.0,3,Round Robin,60,42.8
+balanced,1.0,3,First Fit,60,27.8
+balanced,1.0,3,Best Fit,60,38.2
+balanced,1.0,3,Resource-aware,60,48.4
+balanced,1.0,4,Round Robin,45,30.2
+balanced,1.0,4,First Fit,45,22.6
+balanced,1.0,4,Best Fit,45,32.1
+balanced,1.0,4,Resource-aware,45,36.1
+balanced,1.0,5,Round Robin,65,40.8
+balanced,1.0,5,First Fit,65,34.0
+balanced,1.0,5,Best Fit,65,39.7
+balanced,1.0,5,Resource-aware,65,121.0
+balanced,1.0,6,Round Robin,67,50.8
+balanced,1.0,6,First Fit,67,34.5
+balanced,1.0,6,Best Fit,67,46.5
+balanced,1.0,6,Resource-aware,67,54.4
+balanced,1.0,7,Round Robin,60,66.3
+balanced,1.0,7,First Fit,60,42.9
+balanced,1.0,7,Best Fit,60,37.7
+balanced,1.0,7,Resource-aware,60,50.9
+balanced,1.0,8,Round Robin,59,64.4
+balanced,1.0,8,First Fit,59,28.8
+balanced,1.0,8,Best Fit,59,39.5
+balanced,1.0,8,Resource-aware,59,45.6
+balanced,1.0,9,Round Robin,61,36.8
+balanced,1.0,9,First Fit,61,28.7
+balanced,1.0,9,Best Fit,61,35.0
+balanced,1.0,9,Resource-aware,61,45.2
+balanced,1.0,10,Round Robin,60,68.4
+balanced,1.0,10,First Fit,60,46.9
+balanced,1.0,10,Best Fit,60,40.6
+balanced,1.0,10,Resource-aware,60,47.6
+balanced,1.0,11,Round Robin,61,60.3
+balanced,1.0,11,First Fit,61,38.4
+balanced,1.0,11,Best Fit,61,53.1
+balanced,1.0,11,Resource-aware,61,63.8
+balanced,1.0,12,Round Robin,44,27.8
+balanced,1.0,12,First Fit,44,20.3
+balanced,1.0,12,Best Fit,44,28.9
+balanced,1.0,12,Resource-aware,44,33.1
+balanced,1.0,13,Round Robin,45,28.2
+balanced,1.0,13,First Fit,45,20.4
+balanced,1.0,13,Best Fit,45,28.6
+balanced,1.0,13,Resource-aware,45,32.5
+balanced,1.0,14,Round Robin,67,45.2
+balanced,1.0,14,First Fit,67,30.7
+balanced,1.0,14,Best Fit,67,40.5
+balanced,1.0,14,Resource-aware,67,49.4
+balanced,1.0,15,Round Robin,47,31.5
+balanced,1.0,15,First Fit,47,20.6
+balanced,1.0,15,Best Fit,47,32.5
+balanced,1.0,15,Resource-aware,47,33.7
+balanced,1.0,16,Round Robin,76,52.0
+balanced,1.0,16,First Fit,76,33.0
+balanced,1.0,16,Best Fit,76,47.8
+balanced,1.0,16,Resource-aware,76,56.7
+balanced,1.0,17,Round Robin,51,35.0
+balanced,1.0,17,First Fit,51,25.3
+balanced,1.0,17,Best Fit,51,35.8
+balanced,1.0,17,Resource-aware,51,41.2
+balanced,1.0,18,Round Robin,53,35.4
+balanced,1.0,18,First Fit,53,24.7
+balanced,1.0,18,Best Fit,53,35.6
+balanced,1.0,18,Resource-aware,53,41.4
+balanced,1.0,19,Round Robin,60,40.7
+balanced,1.0,19,First Fit,60,33.9
+balanced,1.0,19,Best Fit,60,39.9
+balanced,1.0,19,Resource-aware,60,41.9
+balanced,1.0,20,Round Robin,75,47.7
+balanced,1.0,20,First Fit,75,33.6
+balanced,1.0,20,Best Fit,75,41.0
+balanced,1.0,20,Resource-aware,75,52.8
+balanced,1.0,21,Round Robin,54,36.9
+balanced,1.0,21,First Fit,54,24.7
+balanced,1.0,21,Best Fit,54,32.0
+balanced,1.0,21,Resource-aware,54,40.8
+balanced,1.0,22,Round Robin,59,38.8
+balanced,1.0,22,First Fit,59,27.4
+balanced,1.0,22,Best Fit,59,34.2
+balanced,1.0,22,Resource-aware,59,43.8
+balanced,1.0,23,Round Robin,61,44.3
+balanced,1.0,23,First Fit,61,28.0
+balanced,1.0,23,Best Fit,61,40.4
+balanced,1.0,23,Resource-aware,61,47.5
+balanced,1.0,24,Round Robin,45,31.0
+balanced,1.0,24,First Fit,45,22.4
+balanced,1.0,24,Best Fit,45,31.9
+balanced,1.0,24,Resource-aware,45,36.6
+balanced,1.0,25,Round Robin,58,33.9
+balanced,1.0,25,First Fit,58,28.6
+balanced,1.0,25,Best Fit,58,34.5
+balanced,1.0,25,Resource-aware,58,47.7
+balanced,1.0,26,Round Robin,69,45.3
+balanced,1.0,26,First Fit,69,31.1
+balanced,1.0,26,Best Fit,69,43.0
+balanced,1.0,26,Resource-aware,69,53.6
+balanced,1.0,27,Round Robin,65,45.2
+balanced,1.0,27,First Fit,65,35.3
+balanced,1.0,27,Best Fit,65,51.8
+balanced,1.0,27,Resource-aware,65,53.6
+balanced,1.0,28,Round Robin,53,41.8
+balanced,1.0,28,First Fit,53,37.1
+balanced,1.0,28,Best Fit,53,38.3
+balanced,1.0,28,Resource-aware,53,55.5
+balanced,1.0,29,Round Robin,59,43.5
+balanced,1.0,29,First Fit,59,34.7
+balanced,1.0,29,Best Fit,59,39.2
+balanced,1.0,29,Resource-aware,59,47.2
+balanced,1.0,30,Round Robin,55,34.9
+balanced,1.0,30,First Fit,55,35.5
+balanced,1.0,30,Best Fit,55,38.7
+balanced,1.0,30,Resource-aware,55,43.2
+balanced,1.2,1,Round Robin,73,43.5
+balanced,1.2,1,First Fit,73,29.8
+balanced,1.2,1,Best Fit,73,41.8
+balanced,1.2,1,Resource-aware,73,48.4
+balanced,1.2,2,Round Robin,68,39.1
+balanced,1.2,2,First Fit,68,30.1
+balanced,1.2,2,Best Fit,68,40.2
+balanced,1.2,2,Resource-aware,68,45.7
+balanced,1.2,3,Round Robin,72,45.8
+balanced,1.2,3,First Fit,72,32.5
+balanced,1.2,3,Best Fit,72,42.9
+balanced,1.2,3,Resource-aware,72,52.7
+balanced,1.2,4,Round Robin,55,37.5
+balanced,1.2,4,First Fit,55,27.0
+balanced,1.2,4,Best Fit,55,35.2
+balanced,1.2,4,Resource-aware,55,49.6
+balanced,1.2,5,Round Robin,75,44.9
+balanced,1.2,5,First Fit,75,34.9
+balanced,1.2,5,Best Fit,75,42.4
+balanced,1.2,5,Resource-aware,75,51.0
+balanced,1.2,6,Round Robin,78,42.9
+balanced,1.2,6,First Fit,78,31.7
+balanced,1.2,6,Best Fit,78,40.7
+balanced,1.2,6,Resource-aware,78,53.2
+balanced,1.2,7,Round Robin,70,43.7
+balanced,1.2,7,First Fit,70,33.5
+balanced,1.2,7,Best Fit,70,41.9
+balanced,1.2,7,Resource-aware,70,53.4
+balanced,1.2,8,Round Robin,70,41.1
+balanced,1.2,8,First Fit,70,30.7
+balanced,1.2,8,Best Fit,70,44.1
+balanced,1.2,8,Resource-aware,70,49.4
+balanced,1.2,9,Round Robin,75,42.0
+balanced,1.2,9,First Fit,75,33.2
+balanced,1.2,9,Best Fit,75,39.8
+balanced,1.2,9,Resource-aware,75,51.0
+balanced,1.2,10,Round Robin,72,46.8
+balanced,1.2,10,First Fit,72,33.1
+balanced,1.2,10,Best Fit,72,44.1
+balanced,1.2,10,Resource-aware,72,49.8
+balanced,1.2,11,Round Robin,74,46.7
+balanced,1.2,11,First Fit,74,36.2
+balanced,1.2,11,Best Fit,74,44.5
+balanced,1.2,11,Resource-aware,74,54.8
+balanced,1.2,12,Round Robin,53,31.3
+balanced,1.2,12,First Fit,53,22.4
+balanced,1.2,12,Best Fit,53,30.9
+balanced,1.2,12,Resource-aware,53,37.3
+balanced,1.2,13,Round Robin,54,33.2
+balanced,1.2,13,First Fit,54,24.5
+balanced,1.2,13,Best Fit,54,31.3
+balanced,1.2,13,Resource-aware,54,36.1
+balanced,1.2,14,Round Robin,78,50.5
+balanced,1.2,14,First Fit,78,35.5
+balanced,1.2,14,Best Fit,78,45.1
+balanced,1.2,14,Resource-aware,78,54.4
+balanced,1.2,15,Round Robin,57,35.7
+balanced,1.2,15,First Fit,57,25.3
+balanced,1.2,15,Best Fit,57,35.2
+balanced,1.2,15,Resource-aware,57,39.0
+balanced,1.2,16,Round Robin,93,60.3
+balanced,1.2,16,First Fit,93,39.8
+balanced,1.2,16,Best Fit,93,53.3
+balanced,1.2,16,Resource-aware,93,70.7
+balanced,1.2,17,Round Robin,61,42.0
+balanced,1.2,17,First Fit,61,30.3
+balanced,1.2,17,Best Fit,61,40.2
+balanced,1.2,17,Resource-aware,61,45.6
+balanced,1.2,18,Round Robin,63,41.0
+balanced,1.2,18,First Fit,63,29.1
+balanced,1.2,18,Best Fit,63,40.7
+balanced,1.2,18,Resource-aware,63,44.4
+balanced,1.2,19,Round Robin,69,44.7
+balanced,1.2,19,First Fit,69,35.2
+balanced,1.2,19,Best Fit,69,44.4
+balanced,1.2,19,Resource-aware,69,44.9
+balanced,1.2,20,Round Robin,86,52.3
+balanced,1.2,20,First Fit,86,38.6
+balanced,1.2,20,Best Fit,86,44.7
+balanced,1.2,20,Resource-aware,86,56.9
+balanced,1.2,21,Round Robin,63,41.7
+balanced,1.2,21,First Fit,63,28.2
+balanced,1.2,21,Best Fit,63,35.1
+balanced,1.2,21,Resource-aware,63,50.3
+balanced,1.2,22,Round Robin,70,45.2
+balanced,1.2,22,First Fit,70,32.3
+balanced,1.2,22,Best Fit,70,37.7
+balanced,1.2,22,Resource-aware,70,47.3
+balanced,1.2,23,Round Robin,74,51.3
+balanced,1.2,23,First Fit,74,33.8
+balanced,1.2,23,Best Fit,74,46.5
+balanced,1.2,23,Resource-aware,74,52.7
+balanced,1.2,24,Round Robin,57,35.1
+balanced,1.2,24,First Fit,57,27.3
+balanced,1.2,24,Best Fit,57,35.5
+balanced,1.2,24,Resource-aware,57,41.7
+balanced,1.2,25,Round Robin,73,39.1
+balanced,1.2,25,First Fit,73,30.7
+balanced,1.2,25,Best Fit,73,38.3
+balanced,1.2,25,Resource-aware,73,53.1
+balanced,1.2,26,Round Robin,80,47.8
+balanced,1.2,26,First Fit,80,34.9
+balanced,1.2,26,Best Fit,80,54.5
+balanced,1.2,26,Resource-aware,80,57.2
+balanced,1.2,27,Round Robin,77,44.6
+balanced,1.2,27,First Fit,77,30.6
+balanced,1.2,27,Best Fit,77,44.1
+balanced,1.2,27,Resource-aware,77,58.0
+balanced,1.2,28,Round Robin,63,37.4
+balanced,1.2,28,First Fit,63,28.0
+balanced,1.2,28,Best Fit,63,38.5
+balanced,1.2,28,Resource-aware,63,50.7
+balanced,1.2,29,Round Robin,75,41.6
+balanced,1.2,29,First Fit,75,32.6
+balanced,1.2,29,Best Fit,75,38.8
+balanced,1.2,29,Resource-aware,75,51.5
+balanced,1.2,30,Round Robin,68,39.2
+balanced,1.2,30,First Fit,68,30.7
+balanced,1.2,30,Best Fit,68,42.4
+balanced,1.2,30,Resource-aware,68,47.6
+balanced,1.4,1,Round Robin,82,45.9
+balanced,1.4,1,First Fit,82,41.9
+balanced,1.4,1,Best Fit,82,42.9
+balanced,1.4,1,Resource-aware,82,48.1
+balanced,1.4,2,Round Robin,75,40.3
+balanced,1.4,2,First Fit,75,28.3
+balanced,1.4,2,Best Fit,75,40.8
+balanced,1.4,2,Resource-aware,75,45.2
+balanced,1.4,3,Round Robin,83,60.6
+balanced,1.4,3,First Fit,83,38.3
+balanced,1.4,3,Best Fit,83,82.9
+balanced,1.4,3,Resource-aware,83,57.2
+balanced,1.4,4,Round Robin,64,45.3
+balanced,1.4,4,First Fit,64,32.2
+balanced,1.4,4,Best Fit,64,61.1
+balanced,1.4,4,Resource-aware,64,60.8
+balanced,1.4,5,Round Robin,87,48.6
+balanced,1.4,5,First Fit,87,36.0
+balanced,1.4,5,Best Fit,87,44.9
+balanced,1.4,5,Resource-aware,87,55.5
+balanced,1.4,6,Round Robin,88,43.5
+balanced,1.4,6,First Fit,88,31.9
+balanced,1.4,6,Best Fit,88,41.7
+balanced,1.4,6,Resource-aware,88,55.3
+balanced,1.4,7,Round Robin,82,48.3
+balanced,1.4,7,First Fit,82,33.5
+balanced,1.4,7,Best Fit,82,43.3
+balanced,1.4,7,Resource-aware,82,54.5
+balanced,1.4,8,Round Robin,80,54.1
+balanced,1.4,8,First Fit,80,30.8
+balanced,1.4,8,Best Fit,80,43.2
+balanced,1.4,8,Resource-aware,80,60.4
+balanced,1.4,9,Round Robin,86,42.6
+balanced,1.4,9,First Fit,86,34.8
+balanced,1.4,9,Best Fit,86,43.4
+balanced,1.4,9,Resource-aware,86,51.9
+balanced,1.4,10,Round Robin,84,49.0
+balanced,1.4,10,First Fit,84,36.9
+balanced,1.4,10,Best Fit,84,47.7
+balanced,1.4,10,Resource-aware,84,50.8
+balanced,1.4,11,Round Robin,91,51.4
+balanced,1.4,11,First Fit,91,38.3
+balanced,1.4,11,Best Fit,91,49.5
+balanced,1.4,11,Resource-aware,91,56.9
+balanced,1.4,12,Round Robin,63,32.5
+balanced,1.4,12,First Fit,63,24.0
+balanced,1.4,12,Best Fit,63,33.9
+balanced,1.4,12,Resource-aware,63,41.6
+balanced,1.4,13,Round Robin,65,36.9
+balanced,1.4,13,First Fit,65,25.6
+balanced,1.4,13,Best Fit,65,33.5
+balanced,1.4,13,Resource-aware,65,36.4
+balanced,1.4,14,Round Robin,89,49.8
+balanced,1.4,14,First Fit,89,35.5
+balanced,1.4,14,Best Fit,89,46.4
+balanced,1.4,14,Resource-aware,89,54.3
+balanced,1.4,15,Round Robin,66,36.6
+balanced,1.4,15,First Fit,66,27.0
+balanced,1.4,15,Best Fit,66,35.7
+balanced,1.4,15,Resource-aware,66,38.2
+balanced,1.4,16,Round Robin,106,59.2
+balanced,1.4,16,First Fit,106,41.0
+balanced,1.4,16,Best Fit,106,53.6
+balanced,1.4,16,Resource-aware,106,65.9
+balanced,1.4,17,Round Robin,72,42.6
+balanced,1.4,17,First Fit,72,31.2
+balanced,1.4,17,Best Fit,72,40.2
+balanced,1.4,17,Resource-aware,72,45.9
+balanced,1.4,18,Round Robin,73,41.3
+balanced,1.4,18,First Fit,73,29.5
+balanced,1.4,18,Best Fit,73,40.2
+balanced,1.4,18,Resource-aware,73,44.9
+balanced,1.4,19,Round Robin,84,47.2
+balanced,1.4,19,First Fit,84,32.9
+balanced,1.4,19,Best Fit,84,45.9
+balanced,1.4,19,Resource-aware,84,47.3
+balanced,1.4,20,Round Robin,99,53.5
+balanced,1.4,20,First Fit,99,40.3
+balanced,1.4,20,Best Fit,99,46.8
+balanced,1.4,20,Resource-aware,99,58.0
+balanced,1.4,21,Round Robin,74,48.1
+balanced,1.4,21,First Fit,74,28.2
+balanced,1.4,21,Best Fit,74,36.2
+balanced,1.4,21,Resource-aware,74,45.6
+balanced,1.4,22,Round Robin,81,44.1
+balanced,1.4,22,First Fit,81,32.3
+balanced,1.4,22,Best Fit,81,39.6
+balanced,1.4,22,Resource-aware,81,48.2
+balanced,1.4,23,Round Robin,83,49.7
+balanced,1.4,23,First Fit,83,33.2
+balanced,1.4,23,Best Fit,83,45.2
+balanced,1.4,23,Resource-aware,83,59.3
+balanced,1.4,24,Round Robin,66,36.5
+balanced,1.4,24,First Fit,66,27.4
+balanced,1.4,24,Best Fit,66,35.6
+balanced,1.4,24,Resource-aware,66,41.8
+balanced,1.4,25,Round Robin,82,38.9
+balanced,1.4,25,First Fit,82,31.0
+balanced,1.4,25,Best Fit,82,38.1
+balanced,1.4,25,Resource-aware,82,52.3
+balanced,1.4,26,Round Robin,93,49.5
+balanced,1.4,26,First Fit,93,35.6
+balanced,1.4,26,Best Fit,93,47.9
+balanced,1.4,26,Resource-aware,93,59.5
+balanced,1.4,27,Round Robin,93,46.8
+balanced,1.4,27,First Fit,93,34.1
+balanced,1.4,27,Best Fit,93,47.3
+balanced,1.4,27,Resource-aware,93,55.4
+balanced,1.4,28,Round Robin,77,39.2
+balanced,1.4,28,First Fit,77,29.6
+balanced,1.4,28,Best Fit,77,44.1
+balanced,1.4,28,Resource-aware,77,50.0
+balanced,1.4,29,Round Robin,86,44.1
+balanced,1.4,29,First Fit,86,35.4
+balanced,1.4,29,Best Fit,86,41.1
+balanced,1.4,29,Resource-aware,86,52.4
+balanced,1.4,30,Round Robin,78,40.5
+balanced,1.4,30,First Fit,78,31.4
+balanced,1.4,30,Best Fit,78,43.0
+balanced,1.4,30,Resource-aware,78,50.6
+skewed,0.6,1,Round Robin,30,22.5
+skewed,0.6,1,First Fit,30,15.9
+skewed,0.6,1,Best Fit,30,24.0
+skewed,0.6,1,Resource-aware,30,25.6
+skewed,0.6,2,Round Robin,32,24.1
+skewed,0.6,2,First Fit,32,23.8
+skewed,0.6,2,Best Fit,32,26.8
+skewed,0.6,2,Resource-aware,32,30.3
+skewed,0.6,3,Round Robin,29,20.1
+skewed,0.6,3,First Fit,29,15.6
+skewed,0.6,3,Best Fit,29,24.4
+skewed,0.6,3,Resource-aware,29,26.8
+skewed,0.6,4,Round Robin,24,18.8
+skewed,0.6,4,First Fit,24,12.3
+skewed,0.6,4,Best Fit,24,19.7
+skewed,0.6,4,Resource-aware,24,20.5
+skewed,0.6,5,Round Robin,39,26.7
+skewed,0.6,5,First Fit,39,20.0
+skewed,0.6,5,Best Fit,39,27.9
+skewed,0.6,5,Resource-aware,39,38.7
+skewed,0.6,6,Round Robin,28,19.8
+skewed,0.6,6,First Fit,28,13.5
+skewed,0.6,6,Best Fit,28,22.7
+skewed,0.6,6,Resource-aware,28,23.0
+skewed,0.6,7,Round Robin,31,23.8
+skewed,0.6,7,First Fit,31,16.5
+skewed,0.6,7,Best Fit,31,25.4
+skewed,0.6,7,Resource-aware,31,33.0
+skewed,0.6,8,Round Robin,32,24.6
+skewed,0.6,8,First Fit,32,16.4
+skewed,0.6,8,Best Fit,32,24.9
+skewed,0.6,8,Resource-aware,32,26.2
+skewed,0.6,9,Round Robin,28,31.0
+skewed,0.6,9,First Fit,28,24.0
+skewed,0.6,9,Best Fit,28,45.8
+skewed,0.6,9,Resource-aware,28,40.6
+skewed,0.6,10,Round Robin,32,39.9
+skewed,0.6,10,First Fit,32,28.6
+skewed,0.6,10,Best Fit,32,48.8
+skewed,0.6,10,Resource-aware,32,51.0
+skewed,0.6,11,Round Robin,31,25.4
+skewed,0.6,11,First Fit,31,16.9
+skewed,0.6,11,Best Fit,31,26.6
+skewed,0.6,11,Resource-aware,31,26.0
+skewed,0.6,12,Round Robin,27,19.3
+skewed,0.6,12,First Fit,27,14.3
+skewed,0.6,12,Best Fit,27,20.3
+skewed,0.6,12,Resource-aware,27,22.9
+skewed,0.6,13,Round Robin,26,18.0
+skewed,0.6,13,First Fit,26,24.3
+skewed,0.6,13,Best Fit,26,19.3
+skewed,0.6,13,Resource-aware,26,20.0
+skewed,0.6,14,Round Robin,36,26.7
+skewed,0.6,14,First Fit,36,18.4
+skewed,0.6,14,Best Fit,36,28.6
+skewed,0.6,14,Resource-aware,36,31.7
+skewed,0.6,15,Round Robin,35,23.3
+skewed,0.6,15,First Fit,35,16.7
+skewed,0.6,15,Best Fit,35,24.9
+skewed,0.6,15,Resource-aware,35,28.5
+skewed,0.6,16,Round Robin,38,27.8
+skewed,0.6,16,First Fit,38,23.3
+skewed,0.6,16,Best Fit,38,31.0
+skewed,0.6,16,Resource-aware,38,31.8
+skewed,0.6,17,Round Robin,38,42.0
+skewed,0.6,17,First Fit,38,32.6
+skewed,0.6,17,Best Fit,38,30.8
+skewed,0.6,17,Resource-aware,38,37.1
+skewed,0.6,18,Round Robin,34,28.8
+skewed,0.6,18,First Fit,34,17.0
+skewed,0.6,18,Best Fit,34,27.2
+skewed,0.6,18,Resource-aware,34,29.7
+skewed,0.6,19,Round Robin,24,18.5
+skewed,0.6,19,First Fit,24,13.6
+skewed,0.6,19,Best Fit,24,22.5
+skewed,0.6,19,Resource-aware,24,23.6
+skewed,0.6,20,Round Robin,36,28.8
+skewed,0.6,20,First Fit,36,17.0
+skewed,0.6,20,Best Fit,36,27.6
+skewed,0.6,20,Resource-aware,36,39.6
+skewed,0.6,21,Round Robin,28,19.6
+skewed,0.6,21,First Fit,28,15.1
+skewed,0.6,21,Best Fit,28,21.2
+skewed,0.6,21,Resource-aware,28,21.5
+skewed,0.6,22,Round Robin,43,31.5
+skewed,0.6,22,First Fit,43,22.7
+skewed,0.6,22,Best Fit,43,32.1
+skewed,0.6,22,Resource-aware,43,37.6
+skewed,0.6,23,Round Robin,35,25.1
+skewed,0.6,23,First Fit,35,17.1
+skewed,0.6,23,Best Fit,35,29.4
+skewed,0.6,23,Resource-aware,35,33.2
+skewed,0.6,24,Round Robin,27,18.7
+skewed,0.6,24,First Fit,27,14.8
+skewed,0.6,24,Best Fit,27,20.8
+skewed,0.6,24,Resource-aware,27,23.2
+skewed,0.6,25,Round Robin,33,22.2
+skewed,0.6,25,First Fit,33,17.0
+skewed,0.6,25,Best Fit,33,26.8
+skewed,0.6,25,Resource-aware,33,30.3
+skewed,0.6,26,Round Robin,43,31.8
+skewed,0.6,26,First Fit,43,22.8
+skewed,0.6,26,Best Fit,43,38.9
+skewed,0.6,26,Resource-aware,43,38.1
+skewed,0.6,27,Round Robin,39,28.4
+skewed,0.6,27,First Fit,39,22.8
+skewed,0.6,27,Best Fit,39,30.4
+skewed,0.6,27,Resource-aware,39,34.4
+skewed,0.6,28,Round Robin,24,17.9
+skewed,0.6,28,First Fit,24,12.1
+skewed,0.6,28,Best Fit,24,19.6
+skewed,0.6,28,Resource-aware,24,20.7
+skewed,0.6,29,Round Robin,34,23.9
+skewed,0.6,29,First Fit,34,17.9
+skewed,0.6,29,Best Fit,34,27.1
+skewed,0.6,29,Resource-aware,34,30.4
+skewed,0.6,30,Round Robin,32,22.1
+skewed,0.6,30,First Fit,32,15.8
+skewed,0.6,30,Best Fit,32,23.8
+skewed,0.6,30,Resource-aware,32,24.6
+skewed,0.8,1,Round Robin,37,27.0
+skewed,0.8,1,First Fit,37,19.8
+skewed,0.8,1,Best Fit,37,27.7
+skewed,0.8,1,Resource-aware,37,30.4
+skewed,0.8,2,Round Robin,40,28.8
+skewed,0.8,2,First Fit,40,20.1
+skewed,0.8,2,Best Fit,40,38.0
+skewed,0.8,2,Resource-aware,40,37.1
+skewed,0.8,3,Round Robin,36,24.6
+skewed,0.8,3,First Fit,36,26.3
+skewed,0.8,3,Best Fit,36,27.5
+skewed,0.8,3,Resource-aware,36,31.0
+skewed,0.8,4,Round Robin,33,23.1
+skewed,0.8,4,First Fit,33,15.5
+skewed,0.8,4,Best Fit,33,25.1
+skewed,0.8,4,Resource-aware,33,27.3
+skewed,0.8,5,Round Robin,49,33.5
+skewed,0.8,5,First Fit,49,24.4
+skewed,0.8,5,Best Fit,49,31.8
+skewed,0.8,5,Resource-aware,49,36.2
+skewed,0.8,6,Round Robin,39,27.3
+skewed,0.8,6,First Fit,39,19.9
+skewed,0.8,6,Best Fit,39,30.5
+skewed,0.8,6,Resource-aware,39,31.0
+skewed,0.8,7,Round Robin,43,32.0
+skewed,0.8,7,First Fit,43,33.0
+skewed,0.8,7,Best Fit,43,33.2
+skewed,0.8,7,Resource-aware,43,38.9
+skewed,0.8,8,Round Robin,45,29.6
+skewed,0.8,8,First Fit,45,21.9
+skewed,0.8,8,Best Fit,45,30.4
+skewed,0.8,8,Resource-aware,45,34.1
+skewed,0.8,9,Round Robin,38,32.3
+skewed,0.8,9,First Fit,38,19.4
+skewed,0.8,9,Best Fit,38,28.8
+skewed,0.8,9,Resource-aware,38,30.3
+skewed,0.8,10,Round Robin,50,35.1
+skewed,0.8,10,First Fit,50,25.6
+skewed,0.8,10,Best Fit,50,38.4
+skewed,0.8,10,Resource-aware,50,42.0
+skewed,0.8,11,Round Robin,45,32.4
+skewed,0.8,11,First Fit,45,23.0
+skewed,0.8,11,Best Fit,45,32.7
+skewed,0.8,11,Resource-aware,45,36.4
+skewed,0.8,12,Round Robin,42,27.1
+skewed,0.8,12,First Fit,42,19.3
+skewed,0.8,12,Best Fit,42,26.7
+skewed,0.8,12,Resource-aware,42,31.2
+skewed,0.8,13,Round Robin,37,24.0
+skewed,0.8,13,First Fit,37,18.6
+skewed,0.8,13,Best Fit,37,23.6
+skewed,0.8,13,Resource-aware,37,32.2
+skewed,0.8,14,Round Robin,51,34.1
+skewed,0.8,14,First Fit,51,24.4
+skewed,0.8,14,Best Fit,51,33.3
+skewed,0.8,14,Resource-aware,51,39.8
+skewed,0.8,15,Round Robin,43,28.1
+skewed,0.8,15,First Fit,43,20.9
+skewed,0.8,15,Best Fit,43,28.4
+skewed,0.8,15,Resource-aware,43,32.2
+skewed,0.8,16,Round Robin,55,37.2
+skewed,0.8,16,First Fit,55,26.5
+skewed,0.8,16,Best Fit,55,36.4
+skewed,0.8,16,Resource-aware,55,40.5
+skewed,0.8,17,Round Robin,47,35.4
+skewed,0.8,17,First Fit,47,25.1
+skewed,0.8,17,Best Fit,47,35.5
+skewed,0.8,17,Resource-aware,47,42.0
+skewed,0.8,18,Round Robin,46,33.9
+skewed,0.8,18,First Fit,46,24.3
+skewed,0.8,18,Best Fit,46,33.7
+skewed,0.8,18,Resource-aware,46,37.7
+skewed,0.8,19,Round Robin,36,27.5
+skewed,0.8,19,First Fit,36,19.3
+skewed,0.8,19,Best Fit,36,27.3
+skewed,0.8,19,Resource-aware,36,32.2
+skewed,0.8,20,Round Robin,48,34.5
+skewed,0.8,20,First Fit,48,22.0
+skewed,0.8,20,Best Fit,48,31.9
+skewed,0.8,20,Resource-aware,48,46.2
+skewed,0.8,21,Round Robin,39,26.5
+skewed,0.8,21,First Fit,39,20.3
+skewed,0.8,21,Best Fit,39,25.2
+skewed,0.8,21,Resource-aware,39,26.9
+skewed,0.8,22,Round Robin,59,39.5
+skewed,0.8,22,First Fit,59,27.7
+skewed,0.8,22,Best Fit,59,37.1
+skewed,0.8,22,Resource-aware,59,44.6
+skewed,0.8,23,Round Robin,45,32.8
+skewed,0.8,23,First Fit,45,22.8
+skewed,0.8,23,Best Fit,45,34.8
+skewed,0.8,23,Resource-aware,45,42.4
+skewed,0.8,24,Round Robin,34,23.0
+skewed,0.8,24,First Fit,34,18.2
+skewed,0.8,24,Best Fit,34,23.7
+skewed,0.8,24,Resource-aware,34,23.3
+skewed,0.8,25,Round Robin,43,27.2
+skewed,0.8,25,First Fit,43,21.6
+skewed,0.8,25,Best Fit,43,49.8
+skewed,0.8,25,Resource-aware,43,36.6
+skewed,0.8,26,Round Robin,56,36.8
+skewed,0.8,26,First Fit,56,26.9
+skewed,0.8,26,Best Fit,56,41.9
+skewed,0.8,26,Resource-aware,56,43.4
+skewed,0.8,27,Round Robin,50,33.8
+skewed,0.8,27,First Fit,50,32.0
+skewed,0.8,27,Best Fit,50,31.8
+skewed,0.8,27,Resource-aware,50,38.2
+skewed,0.8,28,Round Robin,35,24.5
+skewed,0.8,28,First Fit,35,16.5
+skewed,0.8,28,Best Fit,35,24.8
+skewed,0.8,28,Resource-aware,35,27.6
+skewed,0.8,29,Round Robin,41,28.9
+skewed,0.8,29,First Fit,41,20.8
+skewed,0.8,29,Best Fit,41,28.4
+skewed,0.8,29,Resource-aware,41,33.7
+skewed,0.8,30,Round Robin,46,29.6
+skewed,0.8,30,First Fit,46,21.7
+skewed,0.8,30,Best Fit,46,29.2
+skewed,0.8,30,Resource-aware,46,32.1
+skewed,1.0,1,Round Robin,46,31.6
+skewed,1.0,1,First Fit,46,23.2
+skewed,1.0,1,Best Fit,46,30.1
+skewed,1.0,1,Resource-aware,46,35.5
+skewed,1.0,2,Round Robin,50,35.1
+skewed,1.0,2,First Fit,50,23.9
+skewed,1.0,2,Best Fit,50,33.4
+skewed,1.0,2,Resource-aware,50,41.2
+skewed,1.0,3,Round Robin,48,37.5
+skewed,1.0,3,First Fit,48,26.4
+skewed,1.0,3,Best Fit,48,41.4
+skewed,1.0,3,Resource-aware,48,43.5
+skewed,1.0,4,Round Robin,42,35.7
+skewed,1.0,4,First Fit,42,21.3
+skewed,1.0,4,Best Fit,42,31.8
+skewed,1.0,4,Resource-aware,42,52.2
+skewed,1.0,5,Round Robin,67,45.8
+skewed,1.0,5,First Fit,67,32.8
+skewed,1.0,5,Best Fit,67,42.3
+skewed,1.0,5,Resource-aware,67,53.1
+skewed,1.0,6,Round Robin,48,30.8
+skewed,1.0,6,First Fit,48,21.8
+skewed,1.0,6,Best Fit,48,32.3
+skewed,1.0,6,Resource-aware,48,34.3
+skewed,1.0,7,Round Robin,54,39.1
+skewed,1.0,7,First Fit,54,27.9
+skewed,1.0,7,Best Fit,54,35.5
+skewed,1.0,7,Resource-aware,54,43.0
+skewed,1.0,8,Round Robin,59,36.6
+skewed,1.0,8,First Fit,59,27.0
+skewed,1.0,8,Best Fit,59,34.9
+skewed,1.0,8,Resource-aware,59,38.8
+skewed,1.0,9,Round Robin,49,29.9
+skewed,1.0,9,First Fit,49,22.6
+skewed,1.0,9,Best Fit,49,31.5
+skewed,1.0,9,Resource-aware,49,33.7
+skewed,1.0,10,Round Robin,64,43.8
+skewed,1.0,10,First Fit,64,32.1
+skewed,1.0,10,Best Fit,64,42.1
+skewed,1.0,10,Resource-aware,64,50.1
+skewed,1.0,11,Round Robin,58,38.7
+skewed,1.0,11,First Fit,58,29.1
+skewed,1.0,11,Best Fit,58,36.8
+skewed,1.0,11,Resource-aware,58,42.8
+skewed,1.0,12,Round Robin,54,30.8
+skewed,1.0,12,First Fit,54,22.7
+skewed,1.0,12,Best Fit,54,29.9
+skewed,1.0,12,Resource-aware,54,35.8
+skewed,1.0,13,Round Robin,44,28.0
+skewed,1.0,13,First Fit,44,20.7
+skewed,1.0,13,Best Fit,44,25.8
+skewed,1.0,13,Resource-aware,44,27.1
+skewed,1.0,14,Round Robin,62,39.3
+skewed,1.0,14,First Fit,62,26.4
+skewed,1.0,14,Best Fit,62,36.5
+skewed,1.0,14,Resource-aware,62,47.0
+skewed,1.0,15,Round Robin,56,33.3
+skewed,1.0,15,First Fit,56,25.9
+skewed,1.0,15,Best Fit,56,33.9
+skewed,1.0,15,Resource-aware,56,39.8
+skewed,1.0,16,Round Robin,66,65.2
+skewed,1.0,16,First Fit,66,51.2
+skewed,1.0,16,Best Fit,66,72.9
+skewed,1.0,16,Resource-aware,66,68.2
+skewed,1.0,17,Round Robin,58,47.9
+skewed,1.0,17,First Fit,58,29.0
+skewed,1.0,17,Best Fit,58,39.3
+skewed,1.0,17,Resource-aware,58,46.2
+skewed,1.0,18,Round Robin,59,37.3
+skewed,1.0,18,First Fit,59,25.8
+skewed,1.0,18,Best Fit,59,38.0
+skewed,1.0,18,Resource-aware,59,48.2
+skewed,1.0,19,Round Robin,46,33.1
+skewed,1.0,19,First Fit,46,23.0
+skewed,1.0,19,Best Fit,46,30.8
+skewed,1.0,19,Resource-aware,46,38.3
+skewed,1.0,20,Round Robin,58,38.8
+skewed,1.0,20,First Fit,58,25.8
+skewed,1.0,20,Best Fit,58,35.3
+skewed,1.0,20,Resource-aware,58,44.7
+skewed,1.0,21,Round Robin,46,49.5
+skewed,1.0,21,First Fit,46,26.6
+skewed,1.0,21,Best Fit,46,28.2
+skewed,1.0,21,Resource-aware,46,28.8
+skewed,1.0,22,Round Robin,68,44.1
+skewed,1.0,22,First Fit,68,30.9
+skewed,1.0,22,Best Fit,68,39.5
+skewed,1.0,22,Resource-aware,68,48.1
+skewed,1.0,23,Round Robin,55,38.3
+skewed,1.0,23,First Fit,55,27.1
+skewed,1.0,23,Best Fit,55,38.4
+skewed,1.0,23,Resource-aware,55,47.5
+skewed,1.0,24,Round Robin,40,25.5
+skewed,1.0,24,First Fit,40,19.1
+skewed,1.0,24,Best Fit,40,24.8
+skewed,1.0,24,Resource-aware,40,25.9
+skewed,1.0,25,Round Robin,50,30.2
+skewed,1.0,25,First Fit,50,24.9
+skewed,1.0,25,Best Fit,50,32.4
+skewed,1.0,25,Resource-aware,50,40.1
+skewed,1.0,26,Round Robin,66,40.6
+skewed,1.0,26,First Fit,66,29.7
+skewed,1.0,26,Best Fit,66,46.4
+skewed,1.0,26,Resource-aware,66,50.7
+skewed,1.0,27,Round Robin,62,39.8
+skewed,1.0,27,First Fit,62,27.4
+skewed,1.0,27,Best Fit,62,36.9
+skewed,1.0,27,Resource-aware,62,43.3
+skewed,1.0,28,Round Robin,44,29.4
+skewed,1.0,28,First Fit,44,23.1
+skewed,1.0,28,Best Fit,44,28.6
+skewed,1.0,28,Resource-aware,44,31.7
+skewed,1.0,29,Round Robin,50,31.9
+skewed,1.0,29,First Fit,50,24.6
+skewed,1.0,29,Best Fit,50,31.6
+skewed,1.0,29,Resource-aware,50,37.4
+skewed,1.0,30,Round Robin,58,35.0
+skewed,1.0,30,First Fit,58,26.5
+skewed,1.0,30,Best Fit,58,35.6
+skewed,1.0,30,Resource-aware,58,38.0
+skewed,1.2,1,Round Robin,56,36.6
+skewed,1.2,1,First Fit,56,27.9
+skewed,1.2,1,Best Fit,56,33.4
+skewed,1.2,1,Resource-aware,56,39.4
+skewed,1.2,2,Round Robin,61,41.6
+skewed,1.2,2,First Fit,61,36.6
+skewed,1.2,2,Best Fit,61,65.8
+skewed,1.2,2,Resource-aware,61,81.8
+skewed,1.2,3,Round Robin,59,58.7
+skewed,1.2,3,First Fit,59,46.6
+skewed,1.2,3,Best Fit,59,61.4
+skewed,1.2,3,Resource-aware,59,67.5
+skewed,1.2,4,Round Robin,54,46.1
+skewed,1.2,4,First Fit,54,31.1
+skewed,1.2,4,Best Fit,54,53.7
+skewed,1.2,4,Resource-aware,54,59.1
+skewed,1.2,5,Round Robin,79,44.3
+skewed,1.2,5,First Fit,79,36.3
+skewed,1.2,5,Best Fit,79,42.0
+skewed,1.2,5,Resource-aware,79,47.2
+skewed,1.2,6,Round Robin,54,34.3
+skewed,1.2,6,First Fit,54,23.2
+skewed,1.2,6,Best Fit,54,33.9
+skewed,1.2,6,Resource-aware,54,36.9
+skewed,1.2,7,Round Robin,65,42.8
+skewed,1.2,7,First Fit,65,31.5
+skewed,1.2,7,Best Fit,65,38.9
+skewed,1.2,7,Resource-aware,65,50.1
+skewed,1.2,8,Round Robin,67,39.2
+skewed,1.2,8,First Fit,67,29.0
+skewed,1.2,8,Best Fit,67,36.9
+skewed,1.2,8,Resource-aware,67,42.2
+skewed,1.2,9,Round Robin,68,35.8
+skewed,1.2,9,First Fit,68,30.7
+skewed,1.2,9,Best Fit,68,37.3
+skewed,1.2,9,Resource-aware,68,39.4
+skewed,1.2,10,Round Robin,78,47.5
+skewed,1.2,10,First Fit,78,35.2
+skewed,1.2,10,Best Fit,78,47.2
+skewed,1.2,10,Resource-aware,78,55.4
+skewed,1.2,11,Round Robin,70,42.4
+skewed,1.2,11,First Fit,70,31.8
+skewed,1.2,11,Best Fit,70,40.9
+skewed,1.2,11,Resource-aware,70,46.8
+skewed,1.2,12,Round Robin,62,32.8
+skewed,1.2,12,First Fit,62,24.9
+skewed,1.2,12,Best Fit,62,32.5
+skewed,1.2,12,Resource-aware,62,37.7
+skewed,1.2,13,Round Robin,56,32.2
+skewed,1.2,13,First Fit,56,24.4
+skewed,1.2,13,Best Fit,56,29.5
+skewed,1.2,13,Resource-aware,56,31.9
+skewed,1.2,14,Round Robin,78,43.1
+skewed,1.2,14,First Fit,78,32.2
+skewed,1.2,14,Best Fit,78,41.8
+skewed,1.2,14,Resource-aware,78,46.4
+skewed,1.2,15,Round Robin,67,38.7
+skewed,1.2,15,First Fit,67,29.3
+skewed,1.2,15,Best Fit,67,46.1
+skewed,1.2,15,Resource-aware,67,43.7
+skewed,1.2,16,Round Robin,84,72.6
+skewed,1.2,16,First Fit,84,60.4
+skewed,1.2,16,Best Fit,84,77.9
+skewed,1.2,16,Resource-aware,84,77.6
+skewed,1.2,17,Round Robin,75,56.1
+skewed,1.2,17,First Fit,75,48.9
+skewed,1.2,17,Best Fit,75,43.7
+skewed,1.2,17,Resource-aware,75,57.9
+skewed,1.2,18,Round Robin,70,55.7
+skewed,1.2,18,First Fit,70,29.3
+skewed,1.2,18,Best Fit,70,53.7
+skewed,1.2,18,Resource-aware,70,56.7
+skewed,1.2,19,Round Robin,54,35.1
+skewed,1.2,19,First Fit,54,24.5
+skewed,1.2,19,Best Fit,54,33.0
+skewed,1.2,19,Resource-aware,54,40.4
+skewed,1.2,20,Round Robin,69,42.1
+skewed,1.2,20,First Fit,69,29.7
+skewed,1.2,20,Best Fit,69,38.3
+skewed,1.2,20,Resource-aware,69,48.8
+skewed,1.2,21,Round Robin,55,32.7
+skewed,1.2,21,First Fit,55,25.1
+skewed,1.2,21,Best Fit,55,33.0
+skewed,1.2,21,Resource-aware,55,31.3
+skewed,1.2,22,Round Robin,78,46.8
+skewed,1.2,22,First Fit,78,34.9
+skewed,1.2,22,Best Fit,78,43.1
+skewed,1.2,22,Resource-aware,78,52.3
+skewed,1.2,23,Round Robin,68,44.7
+skewed,1.2,23,First Fit,68,31.9
+skewed,1.2,23,Best Fit,68,42.8
+skewed,1.2,23,Resource-aware,68,53.6
+skewed,1.2,24,Round Robin,52,31.8
+skewed,1.2,24,First Fit,52,24.4
+skewed,1.2,24,Best Fit,52,29.9
+skewed,1.2,24,Resource-aware,52,31.4
+skewed,1.2,25,Round Robin,62,36.5
+skewed,1.2,25,First Fit,62,29.3
+skewed,1.2,25,Best Fit,62,36.0
+skewed,1.2,25,Resource-aware,62,45.9
+skewed,1.2,26,Round Robin,78,46.6
+skewed,1.2,26,First Fit,78,34.2
+skewed,1.2,26,Best Fit,78,50.3
+skewed,1.2,26,Resource-aware,78,52.0
+skewed,1.2,27,Round Robin,72,45.6
+skewed,1.2,27,First Fit,72,30.4
+skewed,1.2,27,Best Fit,72,39.8
+skewed,1.2,27,Resource-aware,72,47.8
+skewed,1.2,28,Round Robin,51,33.0
+skewed,1.2,28,First Fit,51,24.6
+skewed,1.2,28,Best Fit,51,29.6
+skewed,1.2,28,Resource-aware,51,34.6
+skewed,1.2,29,Round Robin,59,35.5
+skewed,1.2,29,First Fit,59,27.5
+skewed,1.2,29,Best Fit,59,31.0
+skewed,1.2,29,Resource-aware,59,40.1
+skewed,1.2,30,Round Robin,70,38.8
+skewed,1.2,30,First Fit,70,31.6
+skewed,1.2,30,Best Fit,70,33.2
+skewed,1.2,30,Resource-aware,70,41.3
+skewed,1.4,1,Round Robin,67,39.2
+skewed,1.4,1,First Fit,67,32.0
+skewed,1.4,1,Best Fit,67,32.0
+skewed,1.4,1,Resource-aware,67,43.0
+skewed,1.4,2,Round Robin,70,45.2
+skewed,1.4,2,First Fit,70,32.0
+skewed,1.4,2,Best Fit,70,41.6
+skewed,1.4,2,Resource-aware,70,51.3
+skewed,1.4,3,Round Robin,70,39.5
+skewed,1.4,3,First Fit,70,28.7
+skewed,1.4,3,Best Fit,70,33.9
+skewed,1.4,3,Resource-aware,70,46.3
+skewed,1.4,4,Round Robin,65,37.4
+skewed,1.4,4,First Fit,65,26.9
+skewed,1.4,4,Best Fit,65,30.5
+skewed,1.4,4,Resource-aware,65,40.6
+skewed,1.4,5,Round Robin,88,47.0
+skewed,1.4,5,First Fit,88,36.2
+skewed,1.4,5,Best Fit,88,39.7
+skewed,1.4,5,Resource-aware,88,49.2
+skewed,1.4,6,Round Robin,63,38.6
+skewed,1.4,6,First Fit,63,27.9
+skewed,1.4,6,Best Fit,63,29.5
+skewed,1.4,6,Resource-aware,63,39.4
+skewed,1.4,7,Round Robin,80,46.3
+skewed,1.4,7,First Fit,80,34.7
+skewed,1.4,7,Best Fit,80,36.9
+skewed,1.4,7,Resource-aware,80,52.7
+skewed,1.4,8,Round Robin,78,41.5
+skewed,1.4,8,First Fit,78,32.4
+skewed,1.4,8,Best Fit,78,35.2
+skewed,1.4,8,Resource-aware,78,45.0
+skewed,1.4,9,Round Robin,79,38.3
+skewed,1.4,9,First Fit,79,31.6
+skewed,1.4,9,Best Fit,79,35.2
+skewed,1.4,9,Resource-aware,79,42.5
+skewed,1.4,10,Round Robin,87,50.2
+skewed,1.4,10,First Fit,87,39.3
+skewed,1.4,10,Best Fit,87,42.5
+skewed,1.4,10,Resource-aware,87,59.8
+skewed,1.4,11,Round Robin,81,48.8
+skewed,1.4,11,First Fit,81,45.6
+skewed,1.4,11,Best Fit,81,55.8
+skewed,1.4,11,Resource-aware,81,52.0
+skewed,1.4,12,Round Robin,72,36.1
+skewed,1.4,12,First Fit,72,28.1
+skewed,1.4,12,Best Fit,72,31.7
+skewed,1.4,12,Resource-aware,72,40.0
+skewed,1.4,13,Round Robin,62,35.1
+skewed,1.4,13,First Fit,62,26.4
+skewed,1.4,13,Best Fit,62,26.2
+skewed,1.4,13,Resource-aware,62,33.3
+skewed,1.4,14,Round Robin,90,48.4
+skewed,1.4,14,First Fit,90,36.3
+skewed,1.4,14,Best Fit,90,41.8
+skewed,1.4,14,Resource-aware,90,50.7
+skewed,1.4,15,Round Robin,74,39.4
+skewed,1.4,15,First Fit,74,31.0
+skewed,1.4,15,Best Fit,74,35.8
+skewed,1.4,15,Resource-aware,74,44.4
+skewed,1.4,16,Round Robin,95,50.6
+skewed,1.4,16,First Fit,95,39.9
+skewed,1.4,16,Best Fit,95,42.4
+skewed,1.4,16,Resource-aware,95,55.6
+skewed,1.4,17,Round Robin,87,51.4
+skewed,1.4,17,First Fit,87,39.7
+skewed,1.4,17,Best Fit,87,41.8
+skewed,1.4,17,Resource-aware,87,55.6
+skewed,1.4,18,Round Robin,80,55.6
+skewed,1.4,18,First Fit,80,32.6
+skewed,1.4,18,Best Fit,80,42.2
+skewed,1.4,18,Resource-aware,80,48.4
+skewed,1.4,19,Round Robin,66,42.6
+skewed,1.4,19,First Fit,66,29.7
+skewed,1.4,19,Best Fit,66,31.2
+skewed,1.4,19,Resource-aware,66,43.9
+skewed,1.4,20,Round Robin,78,46.4
+skewed,1.4,20,First Fit,78,31.0
+skewed,1.4,20,Best Fit,78,36.9
+skewed,1.4,20,Resource-aware,78,50.6
+skewed,1.4,21,Round Robin,65,37.8
+skewed,1.4,21,First Fit,65,27.6
+skewed,1.4,21,Best Fit,65,29.5
+skewed,1.4,21,Resource-aware,65,34.2
+skewed,1.4,22,Round Robin,94,77.6
+skewed,1.4,22,First Fit,94,63.3
+skewed,1.4,22,Best Fit,94,65.0
+skewed,1.4,22,Resource-aware,94,59.9
+skewed,1.4,23,Round Robin,76,45.2
+skewed,1.4,23,First Fit,76,33.8
+skewed,1.4,23,Best Fit,76,39.6
+skewed,1.4,23,Resource-aware,76,54.3
+skewed,1.4,24,Round Robin,58,33.7
+skewed,1.4,24,First Fit,58,27.5
+skewed,1.4,24,Best Fit,58,27.8
+skewed,1.4,24,Resource-aware,58,33.1
+skewed,1.4,25,Round Robin,72,37.2
+skewed,1.4,25,First Fit,72,32.1
+skewed,1.4,25,Best Fit,72,34.6
+skewed,1.4,25,Resource-aware,72,48.2
+skewed,1.4,26,Round Robin,91,48.7
+skewed,1.4,26,First Fit,91,37.3
+skewed,1.4,26,Best Fit,91,47.8
+skewed,1.4,26,Resource-aware,91,57.9
+skewed,1.4,27,Round Robin,80,60.9
+skewed,1.4,27,First Fit,80,43.0
+skewed,1.4,27,Best Fit,80,49.1
+skewed,1.4,27,Resource-aware,80,72.4
+skewed,1.4,28,Round Robin,61,53.5
+skewed,1.4,28,First Fit,61,27.3
+skewed,1.4,28,Best Fit,61,30.1
+skewed,1.4,28,Resource-aware,61,37.5
+skewed,1.4,29,Round Robin,71,40.0
+skewed,1.4,29,First Fit,71,32.5
+skewed,1.4,29,Best Fit,71,38.0
+skewed,1.4,29,Resource-aware,71,45.9
+skewed,1.4,30,Round Robin,78,42.7
+skewed,1.4,30,First Fit,78,32.6
+skewed,1.4,30,Best Fit,78,37.9
+skewed,1.4,30,Resource-aware,78,45.0
