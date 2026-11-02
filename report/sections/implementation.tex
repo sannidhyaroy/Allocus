@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\section{Implementation}
+\label{sec:implementation}
+
+The simulation is a Java~8 Maven project on CloudSim~5.0~\cite{cloudsim50}, built with the Maven Wrapper and
+published with the rest of the project~\cite{allocus}. A shared base class, \texttt{AllocationPolicy}, extends
+CloudSim's \texttt{VmAllocationPolicy}: it finds the candidate hosts, creates the VM on the chosen one, records where
+every VM went and times each decision. Each algorithm is a subclass that only chooses among the candidates; First Fit
+is a single line, and Best Fit and resource-aware only define their score.
+
+Two defects in CloudSim~5.0 shaped the design. No VM scheduler marks a core as busy, so
+\texttt{Host.getNumberOfFreePes()} always reports every core as free; and \texttt{VmSchedulerSpaceShared} leaves one
+core's MIPS available once a host's last core is taken, so \texttt{Host.isSuitableForVm()} accepts VMs that no longer
+fit. The base class therefore counts a host's free cores from the VMs placed on it, and takes free memory and
+bandwidth from CloudSim's provisioners, which are correct. Separately, CloudSim's \texttt{DatacenterBroker}
+responds to a task bound to a rejected VM by destroying every VM and creating them again on the emptied hosts, which
+would turn rejections into placements; this is a second reason the VMs run no tasks.
+
+The implementation is checked by 44 JUnit~5~\cite{junit5} tests, including every algorithm's placement of the four
+requests against the hand-worked result, resource-aware with $\lambda = 0$ matching Best Fit, and both CloudSim
+defects. Experiments are deterministic: running them again writes identical results. The results are explored in
+marimo~\cite{marimo} notebooks with pandas~\cite{pandas} and Altair~\cite{altair}, including a step-by-step walkthrough
+of every decision on the reference scenario, and the charts in this report are drawn from the same results.
