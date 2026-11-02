@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.thenoton.allocus.experiment;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class ExperimentsTest {
+
+    @Test
+    @DisplayName("One row per mix, load, seed and algorithm, with as many fields as the header")
+    void writesOneRowPerRun(@TempDir Path directory) throws IOException {
+        Experiments.run(directory, new double[] {1.0}, 2);
+
+        List<String> comparison = Files.readAllLines(directory.resolve("comparison.csv"));
+        List<String> decisionTime = Files.readAllLines(directory.resolve("decision-time.csv"));
+        int runs = 2 * 1 * 2 * 4;
+        assertEquals(1 + runs, comparison.size());
+        assertEquals(1 + runs, decisionTime.size());
+
+        int columns = comparison.get(0).split(",").length;
+        for (String row : comparison.subList(1, comparison.size())) {
+            assertEquals(columns, row.split(",").length, row);
+        }
+        assertTrue(comparison.get(1).startsWith("balanced,1.0,1,Round Robin,"));
+    }
+
+    @Test
+    @DisplayName("Running again writes exactly the same comparison")
+    void comparisonIsReproducible(@TempDir Path first, @TempDir Path second) throws IOException {
+        Experiments.run(first, new double[] {1.2}, 1);
+        Experiments.run(second, new double[] {1.2}, 1);
+
+        assertEquals(
+                Files.readAllLines(first.resolve("comparison.csv")),
+                Files.readAllLines(second.resolve("comparison.csv")));
+    }
+}

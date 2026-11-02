@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.thenoton.allocus.experiment;
+
+import com.thenoton.allocus.cloudsim.Simulation;
+import com.thenoton.allocus.experiment.WorkloadGenerator.Mix;
+import com.thenoton.allocus.model.Placement;
+import com.thenoton.allocus.model.Scenario;
+import com.thenoton.allocus.model.Usage;
+import com.thenoton.allocus.model.Utilization;
+import com.thenoton.allocus.policy.Algorithm;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Locale;
+
+/**
+ * Runs every algorithm on generated workloads and writes the results as CSV. A seed draws the same hosts at every load
+ * and mix, so the algorithms are always compared on the same hardware.
+ */
+public final class Experiments {
+    static final int HOSTS = 20;
+    static final double[] LOADS = {0.6, 0.8, 1.0, 1.2, 1.4};
+    static final int SEEDS = 30;
+
+    private Experiments() {}
+
+    /** @param args the directory to write the CSV files into */
+    public static void main(String[] args) throws IOException {
+        Path directory = Paths.get(args.length > 0 ? args[0] : "results")
+                .toAbsolutePath()
+                .normalize();
+        run(directory, LOADS, SEEDS);
+        System.out.println(
+                "Wrote " + directory.resolve("comparison.csv") + " and " + directory.resolve("decision-time.csv"));
+    }
+
+    static void run(Path directory, double[] loads, int seeds) throws IOException {
+        Files.createDirectories(directory);
+        try (PrintWriter comparison = writer(directory.resolve("comparison.csv"));
+                PrintWriter decisionTime = writer(directory.resolve("decision-time.csv"))) {
+            comparison.println("mix,load,seed,algorithm,requests,placed,rejected,"
+                    + "accepted_cores,accepted_ram,accepted_bandwidth,"
+                    + "utilization_cores,utilization_ram,utilization_bandwidth,utilization_average,"
+                    + "active_hosts,load_imbalance");
+            decisionTime.println("mix,load,seed,algorithm,requests,decision_microseconds");
+
+            for (Mix mix : Mix.values()) {
+                for (double load : loads) {
+                    for (int seed = 1; seed <= seeds; seed++) {
+                        Scenario scenario = WorkloadGenerator.generate(HOSTS, load, mix, seed);
+                        for (Algorithm algorithm : Algorithm.values()) {
+                            Placement placement = Simulation.run(scenario, algorithm.factory());
+                            Utilization utilization = new Utilization(scenario, placement);
+                            String key = String.format(
+                                    Locale.ROOT,
+                                    "%s,%.1f,%d,%s,%d",
+                                    mix.name().toLowerCase(Locale.ROOT),
+                                    load,
+                                    seed,
+                                    algorithm.displayName(),
+                                    scenario.requests().size());
+                            comparison.println(key + "," + measurements(utilization));
+                            decisionTime.println(
+                                    String.format(Locale.ROOT, "%s,%.1f", key, placement.decisionNanos() / 1_000.0));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static String measurements(Utilization utilization) {
+        Usage accepted = utilization.acceptedDemand();
+        Usage datacenter = utilization.ofDatacenter();
+        return String.format(
+                Locale.ROOT,
+                "%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.6f",
+                utilization.placed(),
+                utilization.rejected(),
+                accepted.cores(),
+                accepted.ram(),
+                accepted.bandwidth(),
+                datacenter.cores(),
+                datacenter.ram(),
+                datacenter.bandwidth(),
+                datacenter.average(),
+                utilization.activeHosts(),
+                utilization.loadImbalance());
+    }
+
+    private static PrintWriter writer(Path file) throws IOException {
+        return new PrintWriter(Files.newBufferedWriter(file, StandardCharsets.UTF_8));
+    }
+}

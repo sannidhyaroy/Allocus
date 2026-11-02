@@ -74,7 +74,10 @@
                 <version>3.6.1</version>
             </plugin>
 
-            <!-- `./mvnw compile exec:exec` runs Main with the JDK 8 toolchain's java, not the Java running Maven. -->
+            <!--
+                Runs with the JDK 8 toolchain's java, not the Java running Maven. `./mvnw compile exec:exec` compares the
+                algorithms on the reference scenario; `./mvnw compile exec:exec@experiments` writes ../results/.
+            -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -88,6 +91,19 @@
                         <argument>com.thenoton.allocus.Main</argument>
                     </arguments>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>experiments</id>
+                        <configuration>
+                            <arguments>
+                                <argument>-classpath</argument>
+                                <classpath />
+                                <argument>com.thenoton.allocus.experiment.Experiments</argument>
+                                <argument>${project.basedir}/../results</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
 
             <!--
