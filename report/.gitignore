@@ -334,3 +334,12 @@ TSWLatexianTemp*
 #*Notes.bib
 
 ### End of .gitignore template for TeX ###
+
+### Project-specific ###
+
+# The institute's seal on the title page
+#   It's the institute's emblem, not ours to license, so it stays out of the repository; the README says where to get
+#   it, and the report builds without it.
+figures/bit-mesra.png
+
+### End of project-specific ###
