@@ -59,6 +59,7 @@ class AllocationPolicyTest {
         policy.deallocateHostForVm(vm);
         assertNull(policy.getHost(vm));
         assertEquals(4, FreeCapacity.cores(small));
+        assertSame(small, policy.placementOf(vm));
     }
 
     @Test

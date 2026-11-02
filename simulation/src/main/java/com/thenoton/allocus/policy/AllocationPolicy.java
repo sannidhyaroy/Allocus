@@ -16,6 +16,7 @@ import org.cloudbus.cloudsim.VmAllocationPolicy;
  */
 public abstract class AllocationPolicy extends VmAllocationPolicy {
     private final Map<String, Host> hostOfVm = new HashMap<>();
+    private final Map<String, Host> placements = new HashMap<>();
 
     protected AllocationPolicy(List<? extends Host> hosts) {
         super(hosts);
@@ -50,7 +51,16 @@ public abstract class AllocationPolicy extends VmAllocationPolicy {
             return false;
         }
         hostOfVm.put(vm.getUid(), host);
+        placements.put(vm.getUid(), host);
         return true;
+    }
+
+    /**
+     * The host a VM was placed on, or {@code null} if it was rejected. Unlike {@link #getHost(Vm)}, this survives the
+     * VM being released, as CloudSim's broker releases every VM when a simulation ends.
+     */
+    public Host placementOf(Vm vm) {
+        return placements.get(vm.getUid());
     }
 
     /** Placements are final: VMs are never migrated. */
