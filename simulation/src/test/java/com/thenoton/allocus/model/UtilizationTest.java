@@ -3,6 +3,7 @@ package com.thenoton.allocus.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
@@ -47,6 +48,45 @@ class UtilizationTest {
         assertEquals(35.0 / 110, datacenter.bandwidth(), EXACT);
         assertEquals(1, utilization.rejected());
         assertEquals(2, utilization.activeHosts());
+    }
+
+    @Test
+    @DisplayName("Accepted demand is the share of requested cores, memory and bandwidth that was placed")
+    void acceptedDemand() {
+        Utilization utilization = new Utilization(Scenario.reference(), placement("H1", "H1", "H2", null));
+
+        Usage accepted = utilization.acceptedDemand();
+        assertEquals(7.0 / 13, accepted.cores(), EXACT);
+        assertEquals(14.0 / 18, accepted.ram(), EXACT);
+        assertEquals(35.0 / 65, accepted.bandwidth(), EXACT);
+    }
+
+    @Test
+    @DisplayName("Load imbalance is the standard deviation of the hosts' average utilization")
+    void loadImbalance() {
+        Utilization utilization = new Utilization(Scenario.reference(), placement("H3", "H2", "H2", "H1"));
+        double h1 = (6.0 / 8 + 4.0 / 8 + 30.0 / 40) / 3;
+        double h2 = (5.0 / 6 + 10.0 / 10 + 25.0 / 40) / 3;
+        double h3 = (2.0 / 4 + 4.0 / 8 + 10.0 / 30) / 3;
+        double mean = (h1 + h2 + h3) / 3;
+        double expected =
+                Math.sqrt(((h1 - mean) * (h1 - mean) + (h2 - mean) * (h2 - mean) + (h3 - mean) * (h3 - mean)) / 3);
+
+        assertEquals(expected, utilization.loadImbalance(), EXACT);
+    }
+
+    @Test
+    @DisplayName("Equally busy hosts have no load imbalance")
+    void noImbalanceWhenEquallyBusy() {
+        Scenario twins = new Scenario(
+                Arrays.asList(new HostSpec("A", new Resources(4, 4, 10)), new HostSpec("B", new Resources(4, 4, 10))),
+                Arrays.asList(
+                        new VmRequest("R1", new Resources(2, 2, 5)), new VmRequest("R2", new Resources(2, 2, 5))));
+        Map<String, String> hostByRequest = new LinkedHashMap<>();
+        hostByRequest.put("R1", "A");
+        hostByRequest.put("R2", "B");
+
+        assertEquals(0.0, new Utilization(twins, new Placement(hostByRequest)).loadImbalance(), EXACT);
     }
 
     private static Placement placement(String r1, String r2, String r3, String r4) {

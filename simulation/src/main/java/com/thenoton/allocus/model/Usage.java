@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.thenoton.allocus.model;
 
-/** The fraction of cores, memory and bandwidth in use, each between 0 and 1. */
+/** A fraction each of cores, memory and bandwidth, between 0 and 1, such as the share in use or the share placed. */
 public final class Usage {
     private final double cores;
     private final double ram;
