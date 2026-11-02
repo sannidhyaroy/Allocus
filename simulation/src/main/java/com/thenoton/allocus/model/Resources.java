@@ -29,6 +29,10 @@ public final class Resources {
         return bandwidthMbps;
     }
 
+    public Resources plus(Resources other) {
+        return new Resources(cores + other.cores, ramGb + other.ramGb, bandwidthMbps + other.bandwidthMbps);
+    }
+
     @Override
     public String toString() {
         return cores + " cores, " + ramGb + " GB, " + bandwidthMbps + " Mbps";
