@@ -21,3 +21,7 @@ line-length = 120
 # A marimo cell displays its last expression and ends in a bare `return` when it defines nothing.
 [tool.ruff.lint.per-file-ignores]
 "notebooks/*.py" = ["B018", "PLR1711"]
+
+[tool.basedpyright]
+typeCheckingMode = "standard"
+executionEnvironments = [{ root = "notebooks", reportUnusedExpression = false }]
