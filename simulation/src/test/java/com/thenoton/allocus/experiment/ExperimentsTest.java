@@ -49,6 +49,19 @@ class ExperimentsTest {
     }
 
     @Test
+    @DisplayName("The reference trace has a row per algorithm, request and host, and one chosen host per placement")
+    void referenceTrace(@TempDir Path directory) throws IOException {
+        Experiments.run(directory, new double[] {1.0}, 1);
+
+        List<String> trace = Files.readAllLines(directory.resolve("reference-trace.csv"));
+        assertEquals(1 + 4 * 4 * 3, trace.size());
+        assertTrue(trace.contains("Best Fit,1,R1,H3,4,8,30,true,1.666667,0.078567,1.666667,true"));
+
+        long chosen = trace.stream().filter(row -> row.endsWith(",true")).count();
+        assertEquals(4 + 3 + 4 + 3, chosen);
+    }
+
+    @Test
     @DisplayName("Running again writes exactly the same comparison")
     void comparisonIsReproducible(@TempDir Path first, @TempDir Path second) throws IOException {
         Experiments.run(first, new double[] {1.2}, 1);

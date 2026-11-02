@@ -3,6 +3,8 @@ package com.thenoton.allocus.experiment;
 
 import com.thenoton.allocus.cloudsim.Simulation;
 import com.thenoton.allocus.experiment.WorkloadGenerator.Mix;
+import com.thenoton.allocus.model.Decision;
+import com.thenoton.allocus.model.HostOption;
 import com.thenoton.allocus.model.Placement;
 import com.thenoton.allocus.model.Scenario;
 import com.thenoton.allocus.model.Usage;
@@ -15,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -42,11 +45,13 @@ public final class Experiments {
                 .toAbsolutePath()
                 .normalize();
         run(directory, LOADS, SEEDS);
-        System.out.println("Wrote comparison.csv, decision-time.csv and balance-weight.csv to " + directory);
+        System.out.println(
+                "Wrote comparison.csv, decision-time.csv, balance-weight.csv and reference-trace.csv to " + directory);
     }
 
     static void run(Path directory, double[] loads, int seeds) throws IOException {
         Files.createDirectories(directory);
+        writeReferenceTrace(directory.resolve("reference-trace.csv"));
         try (PrintWriter comparison = writer(directory.resolve("comparison.csv"));
                 PrintWriter decisionTime = writer(directory.resolve("decision-time.csv"));
                 PrintWriter balanceWeight = writer(directory.resolve("balance-weight.csv"))) {
@@ -89,6 +94,42 @@ public final class Experiments {
                 }
             }
         }
+    }
+
+    /** Every decision on the reference scenario: one row per algorithm, request and host, empty where nothing applies. */
+    private static void writeReferenceTrace(Path file) throws IOException {
+        try (PrintWriter trace = writer(file)) {
+            trace.println("algorithm,step,request,host,free_cores,free_ram,free_bandwidth,"
+                    + "fits,spare,imbalance,score,chosen");
+            for (Algorithm algorithm : Algorithm.values()) {
+                List<Decision> decisions = Simulation.trace(Scenario.reference(), algorithm.factory())
+                        .decisions();
+                for (int step = 0; step < decisions.size(); step++) {
+                    Decision decision = decisions.get(step);
+                    for (HostOption option : decision.options()) {
+                        trace.println(String.format(
+                                Locale.ROOT,
+                                "%s,%d,%s,%s,%d,%d,%d,%b,%s,%s,%s,%b",
+                                algorithm.displayName(),
+                                step + 1,
+                                decision.request(),
+                                option.host(),
+                                option.free().cores(),
+                                option.free().ramGb(),
+                                option.free().bandwidthMbps(),
+                                option.fits(),
+                                orEmpty(option.spare()),
+                                orEmpty(option.imbalance()),
+                                orEmpty(option.score()),
+                                option.host().equals(decision.chosen())));
+                    }
+                }
+            }
+        }
+    }
+
+    private static String orEmpty(Double value) {
+        return value == null ? "" : String.format(Locale.ROOT, "%.6f", value);
     }
 
     private static String measurements(Utilization utilization) {
