@@ -33,6 +33,22 @@ class ExperimentsTest {
     }
 
     @Test
+    @DisplayName("The balance weight sweep has a row per weight, and weight 0 measures exactly like Best Fit")
+    void balanceWeightSweep(@TempDir Path directory) throws IOException {
+        Experiments.run(directory, new double[] {1.0}, 1);
+
+        List<String> sweep = Files.readAllLines(directory.resolve("balance-weight.csv"));
+        assertEquals(1 + 2 * Experiments.BALANCE_WEIGHTS.length, sweep.size());
+
+        List<String> comparison = Files.readAllLines(directory.resolve("comparison.csv"));
+        for (String mix : new String[] {"balanced", "skewed"}) {
+            String bestFit = measurementsOf(comparison, mix + ",1.0,1,Best Fit,");
+            String unweighted = measurementsOf(sweep, mix + ",1.0,1,0.0,");
+            assertEquals(bestFit, unweighted);
+        }
+    }
+
+    @Test
     @DisplayName("Running again writes exactly the same comparison")
     void comparisonIsReproducible(@TempDir Path first, @TempDir Path second) throws IOException {
         Experiments.run(first, new double[] {1.2}, 1);
@@ -41,5 +57,15 @@ class ExperimentsTest {
         assertEquals(
                 Files.readAllLines(first.resolve("comparison.csv")),
                 Files.readAllLines(second.resolve("comparison.csv")));
+    }
+
+    /** The measurements of the row starting with {@code prefix}, without the prefix. */
+    private static String measurementsOf(List<String> rows, String prefix) {
+        for (String row : rows) {
+            if (row.startsWith(prefix)) {
+                return row.substring(prefix.length());
+            }
+        }
+        throw new AssertionError("No row starts with " + prefix);
     }
 }

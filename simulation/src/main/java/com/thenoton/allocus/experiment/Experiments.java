@@ -8,6 +8,7 @@ import com.thenoton.allocus.model.Scenario;
 import com.thenoton.allocus.model.Usage;
 import com.thenoton.allocus.model.Utilization;
 import com.thenoton.allocus.policy.Algorithm;
+import com.thenoton.allocus.policy.ResourceAware;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
@@ -25,6 +26,14 @@ public final class Experiments {
     static final double[] LOADS = {0.6, 0.8, 1.0, 1.2, 1.4};
     static final int SEEDS = 30;
 
+    /** Weights for the resource-aware balance penalty; 0 places exactly like Best Fit. */
+    static final double[] BALANCE_WEIGHTS = {0, 0.5, 1, 2, 3, 5, 8};
+
+    private static final String MEASUREMENT_COLUMNS = "requests,placed,rejected,"
+            + "accepted_cores,accepted_ram,accepted_bandwidth,"
+            + "utilization_cores,utilization_ram,utilization_bandwidth,utilization_average,"
+            + "active_hosts,load_imbalance";
+
     private Experiments() {}
 
     /** @param args the directory to write the CSV files into */
@@ -33,19 +42,17 @@ public final class Experiments {
                 .toAbsolutePath()
                 .normalize();
         run(directory, LOADS, SEEDS);
-        System.out.println(
-                "Wrote " + directory.resolve("comparison.csv") + " and " + directory.resolve("decision-time.csv"));
+        System.out.println("Wrote comparison.csv, decision-time.csv and balance-weight.csv to " + directory);
     }
 
     static void run(Path directory, double[] loads, int seeds) throws IOException {
         Files.createDirectories(directory);
         try (PrintWriter comparison = writer(directory.resolve("comparison.csv"));
-                PrintWriter decisionTime = writer(directory.resolve("decision-time.csv"))) {
-            comparison.println("mix,load,seed,algorithm,requests,placed,rejected,"
-                    + "accepted_cores,accepted_ram,accepted_bandwidth,"
-                    + "utilization_cores,utilization_ram,utilization_bandwidth,utilization_average,"
-                    + "active_hosts,load_imbalance");
+                PrintWriter decisionTime = writer(directory.resolve("decision-time.csv"));
+                PrintWriter balanceWeight = writer(directory.resolve("balance-weight.csv"))) {
+            comparison.println("mix,load,seed,algorithm," + MEASUREMENT_COLUMNS);
             decisionTime.println("mix,load,seed,algorithm,requests,decision_microseconds");
+            balanceWeight.println("mix,load,seed,balance_weight," + MEASUREMENT_COLUMNS);
 
             for (Mix mix : Mix.values()) {
                 for (double load : loads) {
@@ -65,6 +72,18 @@ public final class Experiments {
                             comparison.println(key + "," + measurements(utilization));
                             decisionTime.println(
                                     String.format(Locale.ROOT, "%s,%.1f", key, placement.decisionNanos() / 1_000.0));
+                        }
+                        for (double weight : BALANCE_WEIGHTS) {
+                            Placement placement = Simulation.run(scenario, hosts -> new ResourceAware(hosts, weight));
+                            balanceWeight.println(String.format(
+                                    Locale.ROOT,
+                                    "%s,%.1f,%d,%.1f,%d,%s",
+                                    mix.name().toLowerCase(Locale.ROOT),
+                                    load,
+                                    seed,
+                                    weight,
+                                    scenario.requests().size(),
+                                    measurements(new Utilization(scenario, placement))));
                         }
                     }
                 }
