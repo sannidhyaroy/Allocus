@@ -1,2 +1,25 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \section{Experimental Setup}
+
+\paragraph{Environment.} An AMD Ryzen~5 7530U (6 cores, 12 threads) with 30~GB of memory, running openSUSE
+Tumbleweed. The simulation runs on Eclipse Temurin 1.8.0\_502 with CloudSim~5.0 and Maven~3.9.16; the analysis uses
+Python~3.14 with pandas~3.1, Altair~6.3 and marimo~0.25.
+
+\paragraph{Runs.} The reference scenario is placed once by each algorithm. The comparison covers 2 mixes $\times$ 5
+loads $\times$ 30 seeds $\times$ 4 algorithms, 1,200 simulations, and the balance weight sweep runs resource-aware with
+$\lambda \in \{0, 0.5, 1, 2, 3, 5, 8\}$ on the same workloads, a further 2,100. Together they take a few seconds.
+
+\paragraph{Metrics.} For a placement:
+\begin{itemize}
+    \item \textbf{Utilization} of a resource: what the placed requests use over the capacity, for a host or for the
+        whole datacenter; the \emph{average} utilization averages cores, memory and bandwidth.
+    \item \textbf{Accepted demand}: the share of the requested cores, memory and bandwidth that was placed, averaged
+        over the three. Unlike counting accepted requests, rejecting an eight-core request weighs more than rejecting
+        a one-core one.
+    \item \textbf{Load imbalance}: the standard deviation of the hosts' average utilization, idle hosts included; 0
+        means every host is equally busy.
+    \item \textbf{Decision time}: the time an algorithm takes to find the candidates and choose a host, per request,
+        without CloudSim creating the VM.
+\end{itemize}
+The charts show means over the 30 seeds; the widest 95\% confidence interval of accepted demand is $\pm 3.9$
+percentage points.
