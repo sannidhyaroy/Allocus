@@ -1,2 +1,91 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \section{Methodology}
+
+\subsection{Architecture and Workflow}
+
+Figure~\ref{fig:architecture} shows how a scenario, a set of hosts and the requests that arrive for them, becomes a
+measured placement. For each run, the scenario is turned into fresh CloudSim objects, and a CloudSim
+\texttt{DatacenterBroker} submits the requests to a \texttt{Datacenter} in arrival order. For each request the
+datacenter asks its VM allocation policy for a host. The policy first collects the \emph{candidates}, the hosts with
+enough free cores, memory and bandwidth for the request; the algorithm then picks one of them, or rejects the request
+if there are none, and CloudSim reserves the resources on the chosen host. Each decision is made when its request
+arrives, without knowledge of later requests, and placed VMs are never migrated.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[
+            font=\footnotesize,
+            box/.style={draw, rounded corners=2pt, align=center, minimum height=0.9cm, inner sep=4pt},
+            algorithm/.style={draw, rounded corners=2pt, align=center, minimum width=1.55cm, minimum height=0.6cm,
+                fill=seal!8},
+            flow/.style={-latex, thick},
+        ]
+        \node[box] (scenario) {Scenario\\\scriptsize hosts, requests};
+        \node[box, right=0.55cm of scenario] (factory) {CloudSimFactory\\\scriptsize \texttt{Host}, \texttt{Vm}};
+        \node[box, right=0.85cm of factory] (broker) {Datacenter-\\Broker};
+        \node[box, right=0.55cm of broker] (datacenter) {Datacenter};
+        \node[box, right=0.55cm of datacenter, fill=seal!8] (policy) {Allocation-\\Policy};
+        \node[algorithm, below=1.1cm of datacenter, xshift=-2.6cm] (rr) {Round\\Robin};
+        \node[algorithm, right=0.25cm of rr] (ff) {First\\Fit};
+        \node[algorithm, right=0.25cm of ff] (bf) {Best\\Fit};
+        \node[algorithm, right=0.25cm of bf] (ra) {Resource-\\aware};
+
+        \begin{scope}[on background layer]
+            \node[draw, dashed, rounded corners=4pt, inner sep=6pt, fit=(broker) (policy) (rr) (ra),
+                label={[font=\scriptsize]above right:CloudSim 5.0}] (cloudsim) {};
+        \end{scope}
+
+        \node[box, anchor=north] (placement) at ($(cloudsim.south -| rr) + (0,-0.6)$) {Placement};
+        \node[box, left=0.55cm of placement] (utilization) {Utilization};
+        \node[box, left=0.55cm of utilization] (results) {results/*.csv};
+        \node[box, left=0.55cm of results] (outputs) {notebooks,\\report};
+
+        \draw[flow] (scenario) -- (factory);
+        \draw[flow] (factory) -- (broker);
+        \draw[flow] (broker) -- (datacenter);
+        \draw[flow] (datacenter) -- (policy);
+        \draw[flow] (policy) |- node[pos=0.25, right, font=\scriptsize] {selectHost} ($(ra.north)!0.5!(rr.north) + (0,0.45)$)
+            -| (ra.north);
+        \draw ($(ra.north)!0.5!(rr.north) + (0,0.45)$) -| (rr.north);
+        \draw ($(ra.north)!0.5!(rr.north) + (0,0.45)$) -| (ff.north);
+        \draw ($(ra.north)!0.5!(rr.north) + (0,0.45)$) -| (bf.north);
+        \draw[flow] (cloudsim.south -| placement) -- (placement);
+        \draw[flow] (placement) -- (utilization);
+        \draw[flow] (utilization) -- (results);
+        \draw[flow] (results) -- (outputs);
+    \end{tikzpicture}
+    \caption{From a scenario to a measured placement. The four algorithms only decide which candidate host to use;
+        the shared \texttt{AllocationPolicy} finds the candidates, creates the VM and records where it went.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection{Allocation Algorithms}
+
+For a request $r$, a host $h$ and each resource $k \in \{\text{cores}, \text{memory}, \text{bandwidth}\}$, let $r_k$
+be what the request needs, $C_{h,k}$ the host's capacity and $F_{h,k}$ what it has free. The candidates are
+\begin{equation}
+    H(r) = \{\, h : F_{h,k} \ge r_k \text{ for every } k \,\},
+\end{equation}
+taken in host order, and a request with $H(r) = \emptyset$ is rejected.
+
+\begin{description}
+    \item[Round Robin] The hosts take turns: a pointer remembers the host after the one the previous request went
+        to, and the request goes to the first candidate from that pointer onwards, wrapping around.
+    \item[First Fit] The first candidate in host order.
+    \item[Best Fit] The candidate the request would leave with the least spare capacity, so that hosts fill up
+        before emptier ones are used:
+        \begin{equation}
+            \text{spare}(h, r) = \sum_k \frac{F_{h,k} - r_k}{C_{h,k}}.
+        \end{equation}
+        Each resource counts as a fraction of the host's capacity, so that one resource's unit, such as Mbps, does
+        not outweigh the others.
+    \item[Resource-aware] Best Fit with a penalty for leaving the host's resources unevenly used. With
+        $u_{h,k} = 1 - (F_{h,k} - r_k) / C_{h,k}$ the share of resource $k$ in use after placement and
+        $\sigma_k$ the standard deviation over the three resources,
+        \begin{equation}
+            \text{score}(h, r) = \text{spare}(h, r) + \lambda \, \sigma_k(u_{h,k}),
+        \end{equation}
+        and the lowest score wins. With $\lambda = 0$ this is Best Fit; the default is $\lambda = 3$.
+\end{description}
+
+\noindent Best Fit and resource-aware break ties in favour of the earlier host.
