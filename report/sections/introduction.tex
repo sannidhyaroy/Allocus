@@ -1,2 +1,51 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \section{Introduction}
+
+In an Infrastructure-as-a-Service cloud, users request virtual machines (VMs) and the provider runs them on the
+physical hosts of a datacenter. Every new VM has to be placed on a host that still has room for it, and the rule that
+picks the host, the datacenter's \emph{VM allocation policy}, decides how much of the datacenter's capacity is used
+and how many requests can be accepted at all.
+
+A request needs several resources at once: CPU cores, memory and network bandwidth, in proportions that differ from
+one request to the next. Traditional allocation heuristics such as Round Robin, First Fit and Best Fit treat a host as
+either having room or not, or reduce it to a single measure of size. With several resources, a host can run out of
+one while plenty of the others is left: a host with all its memory taken cannot use its idle cores, and that capacity
+is \emph{stranded}. An allocation policy that looks at how each resource of a host is used can avoid stranding
+capacity, and should then accept more requests on the same hardware~\cite{grandl2014tetris,panigrahy2011vector}.
+
+This project compares the two kinds of policy in CloudSim~5.0~\cite{calheiros2011cloudsim}, the simulator used in the
+laboratory, and is published as Allocus~\cite{allocus}.
+
+\subsection{Problem Statement}
+
+Compare the performance of traditional and resource-aware allocation algorithms: implement Round Robin, First Fit,
+Best Fit and resource-aware allocation for the requests in Table~\ref{tab:requests}, and calculate resource
+utilization.
+
+\begin{table}[h]
+    \centering
+    \caption{The four requests to be allocated.}
+    \label{tab:requests}
+    \begin{tabular}{lrrr}
+        \toprule
+        Request & CPU (cores) & Memory (GB) & Bandwidth (Mbps) \\
+        \midrule
+        R1 & 2 & 4 & 10 \\
+        R2 & 4 & 2 & 20 \\
+        R3 & 1 & 8 & 5 \\
+        R4 & 6 & 4 & 30 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Objectives}
+
+\begin{enumerate}
+    \item Implement the four algorithms as VM allocation policies in CloudSim~5.0, so that CloudSim itself makes and
+        enforces every placement.
+    \item Allocate the four requests with each algorithm and calculate the utilization of every host and of the
+        datacenter, per resource.
+    \item Compare the algorithms on generated workloads of many requests, by the share of the requested resources
+        they place, utilization, load imbalance and decision time.
+    \item Explain where and why the algorithms differ.
+\end{enumerate}

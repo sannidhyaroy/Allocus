@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\begin{center}
+    {\large\bfseries Abstract}
+\end{center}
+
+\noindent
+A cloud datacenter has to decide which physical host each new virtual machine runs on, and each request needs
+several resources at once: CPU cores, memory and network bandwidth. This project implements three traditional
+allocation algorithms (Round Robin, First Fit and Best Fit) and a resource-aware one as virtual machine allocation
+policies in CloudSim~5.0, and compares them. The resource-aware algorithm extends Best Fit with a penalty for leaving
+a host's resources unevenly used, since cores stranded next to full memory cannot be used. On the four given requests
+and an assumed three-host pool, Best Fit and Round Robin place all four requests and First Fit and resource-aware
+reject one, which shows that one small example cannot decide the comparison. On 3,300 simulations of generated
+workloads with 20 hosts, resource-aware allocation places the largest share of the requested resources and reaches
+the highest utilization at every load from 0.8 of the hosts' cores upwards, on both a balanced and a skewed mix of
+requests: at full load on the balanced mix it places 79.8\% of the demand, against 74.0\% for First Fit and 64.0\% for
+Best Fit, which leaves hosts lopsided and does worst at scale. Every algorithm decides in under a microsecond per
+request.

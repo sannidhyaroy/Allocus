@@ -50,8 +50,10 @@
     Birla Institute of Technology, Mesra\par
 \end{titlepage}
 
-% The title page counts as page i without showing it, so the contents start at ii.
+% The title page counts as page i without showing it, so the abstract is page ii and the contents iii.
 \setcounter{page}{2}
+\input{sections/abstract}
+\clearpage
 \tableofcontents
 \clearpage
 \pagenumbering{arabic}
@@ -63,5 +65,7 @@
 \input{sections/results}
 \input{sections/discussion}
 \input{sections/conclusion}
+
+\printbibliography[heading=bibintoc,title=References]
 
 \end{document}
