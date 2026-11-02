@@ -1,0 +1,24 @@
+// Project tasks for Zed: https://zed.dev/docs/tasks
+[
+    {
+        "label": "Allocus: compare algorithms",
+        "command": "./mvnw -q compile exec:exec",
+        "cwd": "$ZED_WORKTREE_ROOT/simulation",
+        "show_command": false,
+        "tags": ["allocus"],
+    },
+    {
+        "label": "Allocus: run experiments",
+        "command": "./mvnw -q compile exec:exec@experiments",
+        "cwd": "$ZED_WORKTREE_ROOT/simulation",
+        "show_command": false,
+        "tags": ["allocus"],
+    },
+    {
+        "label": "Allocus: test",
+        "command": "./mvnw -q test",
+        "cwd": "$ZED_WORKTREE_ROOT/simulation",
+        "show_command": false,
+        "tags": ["allocus"],
+    },
+]
