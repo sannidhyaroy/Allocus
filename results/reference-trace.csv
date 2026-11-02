@@ -1,49 +1,49 @@
-algorithm,step,request,host,free_cores,free_ram,free_bandwidth,fits,spare,imbalance,score,chosen
-Round Robin,1,R1,H1,8,8,40,true,2.000000,0.117851,,true
-Round Robin,1,R1,H2,6,10,40,true,2.016667,0.061363,,false
-Round Robin,1,R1,H3,4,8,30,true,1.666667,0.078567,,false
-Round Robin,2,R2,H1,6,4,30,true,0.750000,0.000000,,false
-Round Robin,2,R2,H2,6,10,40,true,1.633333,0.193091,,true
-Round Robin,2,R2,H3,4,8,30,true,1.083333,0.306816,,false
-Round Robin,3,R3,H1,6,4,30,false,,,,false
-Round Robin,3,R3,H2,2,8,20,true,0.541667,0.153408,,false
-Round Robin,3,R3,H3,4,8,30,true,1.583333,0.374743,,true
-Round Robin,4,R4,H1,6,4,30,true,0.000000,0.000000,,true
-Round Robin,4,R4,H2,2,8,20,false,,,,false
-Round Robin,4,R4,H3,3,0,25,false,,,,false
-First Fit,1,R1,H1,8,8,40,true,2.000000,0.117851,,true
-First Fit,1,R1,H2,6,10,40,true,2.016667,0.061363,,false
-First Fit,1,R1,H3,4,8,30,true,1.666667,0.078567,,false
-First Fit,2,R2,H1,6,4,30,true,0.750000,0.000000,,true
-First Fit,2,R2,H2,6,10,40,true,1.633333,0.193091,,false
-First Fit,2,R2,H3,4,8,30,true,1.083333,0.306816,,false
-First Fit,3,R3,H1,2,2,10,false,,,,false
-First Fit,3,R3,H2,6,10,40,true,1.908333,0.308846,,true
-First Fit,3,R3,H3,4,8,30,true,1.583333,0.374743,,false
-First Fit,4,R4,H1,2,2,10,false,,,,false
-First Fit,4,R4,H2,5,2,35,false,,,,false
-First Fit,4,R4,H3,4,8,30,false,,,,false
-Best Fit,1,R1,H1,8,8,40,true,2.000000,0.117851,2.000000,false
-Best Fit,1,R1,H2,6,10,40,true,2.016667,0.061363,2.016667,false
-Best Fit,1,R1,H3,4,8,30,true,1.666667,0.078567,1.666667,true
-Best Fit,2,R2,H1,8,8,40,true,1.750000,0.117851,1.750000,false
-Best Fit,2,R2,H2,6,10,40,true,1.633333,0.193091,1.633333,true
-Best Fit,2,R2,H3,2,4,20,false,,,,false
-Best Fit,3,R3,H1,8,8,40,true,1.750000,0.412479,1.750000,false
-Best Fit,3,R3,H2,2,8,20,true,0.541667,0.153408,0.541667,true
-Best Fit,3,R3,H3,2,4,20,false,,,,false
-Best Fit,4,R4,H1,8,8,40,true,1.000000,0.117851,1.000000,true
-Best Fit,4,R4,H2,1,0,15,false,,,,false
-Best Fit,4,R4,H3,2,4,20,false,,,,false
-Resource-aware,1,R1,H1,8,8,40,true,2.000000,0.117851,2.353553,false
-Resource-aware,1,R1,H2,6,10,40,true,2.016667,0.061363,2.200756,false
-Resource-aware,1,R1,H3,4,8,30,true,1.666667,0.078567,1.902369,true
-Resource-aware,2,R2,H1,8,8,40,true,1.750000,0.117851,2.103553,true
-Resource-aware,2,R2,H2,6,10,40,true,1.633333,0.193091,2.212605,false
-Resource-aware,2,R2,H3,2,4,20,false,,,,false
-Resource-aware,3,R3,H1,4,6,20,false,,,,false
-Resource-aware,3,R3,H2,6,10,40,true,1.908333,0.308846,2.834871,true
-Resource-aware,3,R3,H3,2,4,20,false,,,,false
-Resource-aware,4,R4,H1,4,6,20,false,,,,false
-Resource-aware,4,R4,H2,5,2,35,false,,,,false
-Resource-aware,4,R4,H3,2,4,20,false,,,,false
+algorithm,step,request,request_cores,request_ram,request_bandwidth,host,free_cores,free_ram,free_bandwidth,fits,spare,imbalance,score,chosen
+Round Robin,1,R1,2,4,10,H1,8,8,40,true,2.000000,0.117851,,true
+Round Robin,1,R1,2,4,10,H2,6,10,40,true,2.016667,0.061363,,false
+Round Robin,1,R1,2,4,10,H3,4,8,30,true,1.666667,0.078567,,false
+Round Robin,2,R2,4,2,20,H1,6,4,30,true,0.750000,0.000000,,false
+Round Robin,2,R2,4,2,20,H2,6,10,40,true,1.633333,0.193091,,true
+Round Robin,2,R2,4,2,20,H3,4,8,30,true,1.083333,0.306816,,false
+Round Robin,3,R3,1,8,5,H1,6,4,30,false,,,,false
+Round Robin,3,R3,1,8,5,H2,2,8,20,true,0.541667,0.153408,,false
+Round Robin,3,R3,1,8,5,H3,4,8,30,true,1.583333,0.374743,,true
+Round Robin,4,R4,6,4,30,H1,6,4,30,true,0.000000,0.000000,,true
+Round Robin,4,R4,6,4,30,H2,2,8,20,false,,,,false
+Round Robin,4,R4,6,4,30,H3,3,0,25,false,,,,false
+First Fit,1,R1,2,4,10,H1,8,8,40,true,2.000000,0.117851,,true
+First Fit,1,R1,2,4,10,H2,6,10,40,true,2.016667,0.061363,,false
+First Fit,1,R1,2,4,10,H3,4,8,30,true,1.666667,0.078567,,false
+First Fit,2,R2,4,2,20,H1,6,4,30,true,0.750000,0.000000,,true
+First Fit,2,R2,4,2,20,H2,6,10,40,true,1.633333,0.193091,,false
+First Fit,2,R2,4,2,20,H3,4,8,30,true,1.083333,0.306816,,false
+First Fit,3,R3,1,8,5,H1,2,2,10,false,,,,false
+First Fit,3,R3,1,8,5,H2,6,10,40,true,1.908333,0.308846,,true
+First Fit,3,R3,1,8,5,H3,4,8,30,true,1.583333,0.374743,,false
+First Fit,4,R4,6,4,30,H1,2,2,10,false,,,,false
+First Fit,4,R4,6,4,30,H2,5,2,35,false,,,,false
+First Fit,4,R4,6,4,30,H3,4,8,30,false,,,,false
+Best Fit,1,R1,2,4,10,H1,8,8,40,true,2.000000,0.117851,2.000000,false
+Best Fit,1,R1,2,4,10,H2,6,10,40,true,2.016667,0.061363,2.016667,false
+Best Fit,1,R1,2,4,10,H3,4,8,30,true,1.666667,0.078567,1.666667,true
+Best Fit,2,R2,4,2,20,H1,8,8,40,true,1.750000,0.117851,1.750000,false
+Best Fit,2,R2,4,2,20,H2,6,10,40,true,1.633333,0.193091,1.633333,true
+Best Fit,2,R2,4,2,20,H3,2,4,20,false,,,,false
+Best Fit,3,R3,1,8,5,H1,8,8,40,true,1.750000,0.412479,1.750000,false
+Best Fit,3,R3,1,8,5,H2,2,8,20,true,0.541667,0.153408,0.541667,true
+Best Fit,3,R3,1,8,5,H3,2,4,20,false,,,,false
+Best Fit,4,R4,6,4,30,H1,8,8,40,true,1.000000,0.117851,1.000000,true
+Best Fit,4,R4,6,4,30,H2,1,0,15,false,,,,false
+Best Fit,4,R4,6,4,30,H3,2,4,20,false,,,,false
+Resource-aware,1,R1,2,4,10,H1,8,8,40,true,2.000000,0.117851,2.353553,false
+Resource-aware,1,R1,2,4,10,H2,6,10,40,true,2.016667,0.061363,2.200756,false
+Resource-aware,1,R1,2,4,10,H3,4,8,30,true,1.666667,0.078567,1.902369,true
+Resource-aware,2,R2,4,2,20,H1,8,8,40,true,1.750000,0.117851,2.103553,true
+Resource-aware,2,R2,4,2,20,H2,6,10,40,true,1.633333,0.193091,2.212605,false
+Resource-aware,2,R2,4,2,20,H3,2,4,20,false,,,,false
+Resource-aware,3,R3,1,8,5,H1,4,6,20,false,,,,false
+Resource-aware,3,R3,1,8,5,H2,6,10,40,true,1.908333,0.308846,2.834871,true
+Resource-aware,3,R3,1,8,5,H3,2,4,20,false,,,,false
+Resource-aware,4,R4,6,4,30,H1,4,6,20,false,,,,false
+Resource-aware,4,R4,6,4,30,H2,5,2,35,false,,,,false
+Resource-aware,4,R4,6,4,30,H3,2,4,20,false,,,,false
