@@ -55,7 +55,7 @@ class ExperimentsTest {
 
         List<String> trace = Files.readAllLines(directory.resolve("reference-trace.csv"));
         assertEquals(1 + 4 * 4 * 3, trace.size());
-        assertTrue(trace.contains("Best Fit,1,R1,H3,4,8,30,true,1.666667,0.078567,1.666667,true"));
+        assertTrue(trace.contains("Best Fit,1,R1,2,4,10,H3,4,8,30,true,1.666667,0.078567,1.666667,true"));
 
         long chosen = trace.stream().filter(row -> row.endsWith(",true")).count();
         assertEquals(4 + 3 + 4 + 3, chosen);

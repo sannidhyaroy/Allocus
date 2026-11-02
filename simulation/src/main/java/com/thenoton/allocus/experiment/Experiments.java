@@ -6,6 +6,7 @@ import com.thenoton.allocus.experiment.WorkloadGenerator.Mix;
 import com.thenoton.allocus.model.Decision;
 import com.thenoton.allocus.model.HostOption;
 import com.thenoton.allocus.model.Placement;
+import com.thenoton.allocus.model.Resources;
 import com.thenoton.allocus.model.Scenario;
 import com.thenoton.allocus.model.Usage;
 import com.thenoton.allocus.model.Utilization;
@@ -99,20 +100,25 @@ public final class Experiments {
     /** Every decision on the reference scenario: one row per algorithm, request and host, empty where nothing applies. */
     private static void writeReferenceTrace(Path file) throws IOException {
         try (PrintWriter trace = writer(file)) {
-            trace.println("algorithm,step,request,host,free_cores,free_ram,free_bandwidth,"
-                    + "fits,spare,imbalance,score,chosen");
+            trace.println("algorithm,step,request,request_cores,request_ram,request_bandwidth,"
+                    + "host,free_cores,free_ram,free_bandwidth,fits,spare,imbalance,score,chosen");
+            Scenario scenario = Scenario.reference();
             for (Algorithm algorithm : Algorithm.values()) {
-                List<Decision> decisions = Simulation.trace(Scenario.reference(), algorithm.factory())
-                        .decisions();
+                List<Decision> decisions =
+                        Simulation.trace(scenario, algorithm.factory()).decisions();
                 for (int step = 0; step < decisions.size(); step++) {
                     Decision decision = decisions.get(step);
+                    Resources demand = scenario.requests().get(step).demand();
                     for (HostOption option : decision.options()) {
                         trace.println(String.format(
                                 Locale.ROOT,
-                                "%s,%d,%s,%s,%d,%d,%d,%b,%s,%s,%s,%b",
+                                "%s,%d,%s,%d,%d,%d,%s,%d,%d,%d,%b,%s,%s,%s,%b",
                                 algorithm.displayName(),
                                 step + 1,
                                 decision.request(),
+                                demand.cores(),
+                                demand.ramGb(),
+                                demand.bandwidthMbps(),
                                 option.host(),
                                 option.free().cores(),
                                 option.free().ramGb(),
