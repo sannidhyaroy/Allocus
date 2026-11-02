@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+FROM docker.io/texlive/texlive@sha256:2db66b0d4ab282fc3f21dc22e7552c82dc563304326a11052f0409745af36a8f
+RUN tlmgr install pgfplots csquotes biblatex-ieee
