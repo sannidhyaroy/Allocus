@@ -1,0 +1,5 @@
+algorithm,median,mean
+Round Robin,0.672,0.909
+First Fit,0.481,0.575
+Best Fit,0.651,0.831
+Resource-aware,0.771,0.925
