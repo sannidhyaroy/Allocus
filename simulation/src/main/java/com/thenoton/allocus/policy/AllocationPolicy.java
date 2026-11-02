@@ -17,6 +17,7 @@ import org.cloudbus.cloudsim.VmAllocationPolicy;
 public abstract class AllocationPolicy extends VmAllocationPolicy {
     private final Map<String, Host> hostOfVm = new HashMap<>();
     private final Map<String, Host> placements = new HashMap<>();
+    private long decisionNanos;
 
     protected AllocationPolicy(List<? extends Host> hosts) {
         super(hosts);
@@ -32,17 +33,25 @@ public abstract class AllocationPolicy extends VmAllocationPolicy {
 
     @Override
     public boolean allocateHostForVm(Vm vm) {
+        long start = System.nanoTime();
+        Host chosen = decide(vm);
+        decisionNanos += System.nanoTime() - start;
+        return chosen != null && allocateHostForVm(vm, chosen);
+    }
+
+    private Host decide(Vm vm) {
         List<Host> candidates = new ArrayList<>();
         for (Host host : this.<Host>getHostList()) {
             if (FreeCapacity.fits(vm, host)) {
                 candidates.add(host);
             }
         }
-        if (candidates.isEmpty()) {
-            return false;
-        }
-        Host chosen = selectHost(vm, candidates);
-        return chosen != null && allocateHostForVm(vm, chosen);
+        return candidates.isEmpty() ? null : selectHost(vm, candidates);
+    }
+
+    /** Time spent finding candidates and choosing among them, summed over every VM; creating VMs isn't included. */
+    public long decisionNanos() {
+        return decisionNanos;
     }
 
     @Override

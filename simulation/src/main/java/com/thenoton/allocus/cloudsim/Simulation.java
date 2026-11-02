@@ -57,7 +57,7 @@ public final class Simulation {
                     host == null ? null : scenario.hosts().get(host.getId()).name();
             hostByRequest.put(scenario.requests().get(id).name(), hostName);
         }
-        return new Placement(hostByRequest);
+        return new Placement(hostByRequest, policy.decisionNanos());
     }
 
     private static void createDatacenter(List<Host> hosts, AllocationPolicy policy) {

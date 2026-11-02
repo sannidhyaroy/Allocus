@@ -10,10 +10,22 @@ import java.util.Map;
 /** Where each request of a scenario ended up, in arrival order. */
 public final class Placement {
     private final Map<String, String> hostByRequest;
+    private final long decisionNanos;
 
     /** @param hostByRequest request names to host names, in arrival order; {@code null} for a rejected request */
     public Placement(Map<String, String> hostByRequest) {
+        this(hostByRequest, 0);
+    }
+
+    /** @param decisionNanos how long the algorithm took to decide all the placements */
+    public Placement(Map<String, String> hostByRequest, long decisionNanos) {
         this.hostByRequest = Collections.unmodifiableMap(new LinkedHashMap<>(hostByRequest));
+        this.decisionNanos = decisionNanos;
+    }
+
+    /** How long the algorithm took to decide all the placements, in nanoseconds. */
+    public long decisionNanos() {
+        return decisionNanos;
     }
 
     public List<String> requests() {

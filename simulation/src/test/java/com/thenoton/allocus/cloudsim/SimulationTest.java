@@ -29,6 +29,12 @@ class SimulationTest {
     }
 
     @Test
+    @DisplayName("The time the algorithm spent deciding is measured")
+    void measuresDecisionTime() {
+        assertTrue(Simulation.run(Scenario.reference(), FirstCandidate::new).decisionNanos() > 0);
+    }
+
+    @Test
     @DisplayName("Each run starts from a fresh datacenter")
     void runsAreIndependent() {
         Placement first = Simulation.run(Scenario.reference(), FirstCandidate::new);
