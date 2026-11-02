@@ -18,16 +18,12 @@ public final class BestFit extends AllocationPolicy {
 
     @Override
     protected Host selectHost(Vm vm, List<Host> candidates) {
-        Host best = null;
-        double leastSpare = Double.POSITIVE_INFINITY;
-        for (Host host : candidates) {
-            double spare = spareAfter(vm, host);
-            if (spare < leastSpare) {
-                best = host;
-                leastSpare = spare;
-            }
-        }
-        return best;
+        return lowestScore(vm, candidates);
+    }
+
+    @Override
+    protected Double score(Vm vm, Host host) {
+        return spareAfter(vm, host);
     }
 
     /**

@@ -28,16 +28,12 @@ public final class ResourceAware extends AllocationPolicy {
 
     @Override
     protected Host selectHost(Vm vm, List<Host> candidates) {
-        Host best = null;
-        double lowestScore = Double.POSITIVE_INFINITY;
-        for (Host host : candidates) {
-            double score = BestFit.spareAfter(vm, host) + balanceWeight * imbalanceAfter(vm, host);
-            if (score < lowestScore) {
-                best = host;
-                lowestScore = score;
-            }
-        }
-        return best;
+        return lowestScore(vm, candidates);
+    }
+
+    @Override
+    protected Double score(Vm vm, Host host) {
+        return BestFit.spareAfter(vm, host) + balanceWeight * imbalanceAfter(vm, host);
     }
 
     /** The standard deviation of the host's core, memory and bandwidth utilization after taking the VM. */

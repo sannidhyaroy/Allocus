@@ -31,6 +31,25 @@ public abstract class AllocationPolicy extends VmAllocationPolicy {
      */
     protected abstract Host selectHost(Vm vm, List<Host> candidates);
 
+    /** How an algorithm that scores hosts rates one for a VM, lower being better; {@code null} if it doesn't score. */
+    protected Double score(Vm vm, Host host) {
+        return null;
+    }
+
+    /** The candidate with the lowest {@link #score}; ties go to the earlier host. */
+    protected final Host lowestScore(Vm vm, List<Host> candidates) {
+        Host best = null;
+        double lowest = Double.POSITIVE_INFINITY;
+        for (Host host : candidates) {
+            double score = score(vm, host);
+            if (score < lowest) {
+                best = host;
+                lowest = score;
+            }
+        }
+        return best;
+    }
+
     @Override
     public boolean allocateHostForVm(Vm vm) {
         long start = System.nanoTime();
