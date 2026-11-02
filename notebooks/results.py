@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
 import marimo
 
 __generated_with = "0.25.2"
@@ -51,7 +52,7 @@ def _(mo):
 
 
 @app.cell
-def _(alt, algorithms):
+def _(algorithms, alt):
     colour = alt.Color("algorithm:N", title="Algorithm", sort=algorithms, scale=alt.Scale(domain=algorithms))
     highlight = alt.selection_point(fields=["algorithm"], bind="legend")
 
@@ -72,7 +73,7 @@ def _(alt, algorithms):
         band = base.mark_errorband(extent="ci").encode(y=alt.Y(f"{field}:Q", title=title))
         return (band + line).add_params(highlight).properties(width=560, height=300, title=title)
 
-    return against_load, colour, highlight
+    return against_load, colour
 
 
 @app.cell
@@ -142,7 +143,7 @@ def _(mo):
 
 
 @app.cell
-def _(alt, algorithms, colour, comparison, load, mix):
+def _(algorithms, alt, colour, comparison, load, mix):
     _rows = comparison[(comparison["mix"] == mix.value) & ((comparison["load"] - load.value).abs() < 1e-9)]
     _per_resource = _rows.melt(
         id_vars=["algorithm"],
@@ -217,7 +218,7 @@ def _(mo):
 
 
 @app.cell
-def _(alt, algorithms, colour, decision_time):
+def _(algorithms, alt, colour, decision_time):
     _per_request = decision_time.assign(
         microseconds_per_request=decision_time["decision_microseconds"] / decision_time["requests"]
     )
