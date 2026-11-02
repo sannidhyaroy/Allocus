@@ -35,6 +35,6 @@ public final class Resources {
 
     @Override
     public String toString() {
-        return cores + " cores, " + ramGb + " GB, " + bandwidthMbps + " Mbps";
+        return cores + (cores == 1 ? " core, " : " cores, ") + ramGb + " GB, " + bandwidthMbps + " Mbps";
     }
 }
