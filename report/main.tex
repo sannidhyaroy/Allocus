@@ -1,0 +1,67 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\usepackage[hidelinks]{hyperref}
+
+\addbibresource{references.bib}
+
+% The red of the institute's seal.
+\definecolor{seal}{HTML}{D83D41}
+
+\begin{document}
+
+\pagenumbering{roman}
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    \IfFileExists{figures/bit-mesra.png}{\includegraphics[width=4.5cm]{figures/bit-mesra.png}\par}{}
+    \vspace{2.2cm}
+    {\LARGE\bfseries Performance Comparison of Traditional\\[0.25em]and Resource-Aware Allocation Algorithms\par}
+    \vspace{0.7cm}
+    {\color{seal}\rule{0.35\textwidth}{0.8pt}\par}
+    \vspace{0.5cm}
+    {\large\scshape Allocus\par}
+    \vspace{1.6cm}
+    {\large Cloud Computing Lab (IT348)\par}
+    \vspace{0.2cm}
+    {\color{black!60} Semester VII \textperiodcentered{} MO2026\par}
+    \vfill
+    {\small\scshape\color{black!60} Submitted by\par}
+    \vspace{0.3cm}
+    {\Large\bfseries Sannidhya Roy\par}
+    \vspace{0.2cm}
+    BTECH/10310/23\par
+    \vfill
+    Department of Computer Science and Engineering \textperiodcentered{} Section B\par
+    \vspace{0.1cm}
+    Birla Institute of Technology, Mesra\par
+\end{titlepage}
+
+% The title page counts as page i without showing it, so the contents start at ii.
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/introduction}
+\input{sections/methodology}
+\input{sections/configuration}
+\input{sections/experimental-setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\end{document}
