@@ -36,6 +36,20 @@ repos:
         files: ^simulation/.*\.java$
         pass_filenames: false
 
+      - id: ruff-check
+        name: python lint (ruff)
+        entry: uv run ruff check
+        language: system
+        stages: [pre-commit]
+        types: [python]
+
+      - id: ruff-format
+        name: python format (ruff)
+        entry: uv run ruff format --check
+        language: system
+        stages: [pre-commit]
+        types: [python]
+
       # GitHub truncates longer titles. fixup!, amend! and squash! commits are folded away by autosquash.
       - id: commit-title-length
         name: commit title at most 72 characters
