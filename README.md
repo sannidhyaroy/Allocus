@@ -81,7 +81,7 @@ CloudSim 5.0's own free-core counts are wrong for space-shared hosts (no VM sche
 - Utilization per host and per resource, accepted demand, load imbalance, active hosts and decision time
 - Seeded workload generator, so every experiment is reproducible
 - A sweep of the resource-aware balance weight, with $\lambda = 0$ matching Best Fit row for row
-- Interactive marimo notebook charting the results
+- Interactive marimo notebooks: a step-by-step walkthrough of every decision on the reference scenario, and charts of the experiment results
 - JUnit tests checking every algorithm against hand-worked placements
 
 ## Project Structure
@@ -97,7 +97,9 @@ Allocus/
 │   │   └── Main.java           # comparison on the reference scenario
 │   ├── src/test/java/          # JUnit 5 tests
 │   └── mvnw                    # Maven Wrapper (pins Maven 3.9.16)
-├── notebooks/                  # marimo notebooks
+├── notebooks/
+│   ├── walkthrough.py          # the reference scenario, decision by decision
+│   └── results.py              # charts of the experiment results
 ├── results/                    # experiment results as CSV
 ├── tools/git-hooks/            # scripts used by the git hooks
 ├── .pre-commit-config.yaml     # git hooks, run through prek
@@ -153,9 +155,10 @@ Run the tests:
 ./mvnw -q test
 ```
 
-From the repository root, open the results notebook in marimo's editor, or as an app with `run` instead of `edit`:
+From the repository root, step through the reference scenario, or chart the experiment results, in marimo's editor (or as an app with `run` instead of `edit`):
 
 ```bash
+uv run marimo edit notebooks/walkthrough.py
 uv run marimo edit notebooks/results.py
 ```
 
