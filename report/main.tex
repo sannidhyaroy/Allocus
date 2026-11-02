@@ -11,7 +11,9 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning, fit, backgrounds, calc}
 \usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
 \pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
 \usepackage{caption}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee]{biblatex}
@@ -21,6 +23,23 @@
 
 % The red of the institute's seal.
 \definecolor{seal}{HTML}{D83D41}
+
+% One colour and marker per algorithm in every chart, resource-aware in the seal's red.
+\pgfplotsset{
+    rr/.style={black!45, mark=o, thick, mark size=1.5pt},
+    ff/.style={blue!65!black, mark=square, thick, mark size=1.4pt},
+    bf/.style={orange!80!black, mark=triangle, thick, mark size=1.7pt},
+    ra/.style={seal, mark=*, thick, mark size=1.5pt},
+    results axis/.style={
+        width=5.4cm, height=4.4cm, grid=major, grid style={black!10},
+        xtick={0.6, 0.8, 1.0, 1.2, 1.4}, xmin=0.55, xmax=1.45,
+        tick label style={font=\scriptsize}, label style={font=\footnotesize}, title style={font=\footnotesize},
+        yticklabel style={/pgf/number format/fixed},
+    },
+    percent axis/.style={
+        yticklabel={\pgfmathparse{100*\tick}\pgfmathprintnumber[fixed, precision=0]{\pgfmathresult}\,\%},
+    },
+}
 
 \begin{document}
 

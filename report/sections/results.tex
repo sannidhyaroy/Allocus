@@ -1,2 +1,160 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \section{Results}
+
+\subsection{Reference Scenario}
+
+Table~\ref{tab:reference} shows where each algorithm placed the four requests and how much of the datacenter they
+use, and Table~\ref{tab:per-host} how much of each host. Best Fit and Round Robin place all four requests; First Fit
+and resource-aware reject R4, the six-core request, because no host has six free cores left when it arrives.
+
+\begin{table}[h]
+    \centering
+    \caption{Placements of the four requests and the datacenter's utilization.}
+    \label{tab:reference}
+    \begin{tabular}{lccccc rrr}
+        \toprule
+        & \multicolumn{4}{c}{Host chosen} & & \multicolumn{3}{c}{Utilization (\%)} \\
+        \cmidrule(lr){2-5} \cmidrule(lr){7-9}
+        Algorithm & R1 & R2 & R3 & R4 & Placed & Cores & Memory & Bandwidth \\
+        \midrule
+        Round Robin & H1 & H2 & H3 & H1 & 4/4 & 72.2 & 69.2 & 59.1 \\
+        First Fit & H1 & H1 & H2 & -- & 3/4 & 38.9 & 53.8 & 31.8 \\
+        Best Fit & H3 & H2 & H2 & H1 & 4/4 & 72.2 & 69.2 & 59.1 \\
+        Resource-aware & H3 & H1 & H2 & -- & 3/4 & 38.9 & 53.8 & 31.8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{Utilization of each host after placement (\%), as cores / memory / bandwidth.}
+    \label{tab:per-host}
+    \begin{tabular}{lccc}
+        \toprule
+        Algorithm & H1 & H2 & H3 \\
+        \midrule
+        Round Robin & 100 / 100 / 100 & 66.7 / 20.0 / 50.0 & 25.0 / 100 / 16.7 \\
+        First Fit & 75.0 / 75.0 / 75.0 & 16.7 / 80.0 / 12.5 & idle \\
+        Best Fit & 75.0 / 50.0 / 75.0 & 83.3 / 100 / 62.5 & 50.0 / 50.0 / 33.3 \\
+        Resource-aware & 50.0 / 25.0 / 50.0 & 16.7 / 80.0 / 12.5 & 50.0 / 50.0 / 33.3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Generated Workloads}
+
+Figure~\ref{fig:load} compares the algorithms on the generated workloads as the load grows, and
+Table~\ref{tab:full-load} gives the values at full load.
+
+\pgfplotstableread[col sep=comma]{data/load-balanced.csv}\balancedload
+\pgfplotstableread[col sep=comma]{data/load-skewed.csv}\skewedload
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+                group style={group size=3 by 2, horizontal sep=1.45cm, vertical sep=1.5cm},
+                results axis,
+                xlabel={Load},
+            ]
+            \nextgroupplot[title={Accepted demand}, ylabel={Balanced mix}, percent axis,
+                legend to name=algorithms, legend columns=4,
+                legend style={draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=0.6cm}}]
+            \addplot[rr] table[x=load, y=rr_accepted] {\balancedload}; \addlegendentry{Round Robin}
+            \addplot[ff] table[x=load, y=ff_accepted] {\balancedload}; \addlegendentry{First Fit}
+            \addplot[bf] table[x=load, y=bf_accepted] {\balancedload}; \addlegendentry{Best Fit}
+            \addplot[ra] table[x=load, y=ra_accepted] {\balancedload}; \addlegendentry{Resource-aware}
+            \nextgroupplot[title={Utilization}, percent axis]
+            \addplot[rr] table[x=load, y=rr_utilization] {\balancedload};
+            \addplot[ff] table[x=load, y=ff_utilization] {\balancedload};
+            \addplot[bf] table[x=load, y=bf_utilization] {\balancedload};
+            \addplot[ra] table[x=load, y=ra_utilization] {\balancedload};
+            \nextgroupplot[title={Load imbalance}]
+            \addplot[rr] table[x=load, y=rr_imbalance] {\balancedload};
+            \addplot[ff] table[x=load, y=ff_imbalance] {\balancedload};
+            \addplot[bf] table[x=load, y=bf_imbalance] {\balancedload};
+            \addplot[ra] table[x=load, y=ra_imbalance] {\balancedload};
+            \nextgroupplot[ylabel={Skewed mix}, percent axis]
+            \addplot[rr] table[x=load, y=rr_accepted] {\skewedload};
+            \addplot[ff] table[x=load, y=ff_accepted] {\skewedload};
+            \addplot[bf] table[x=load, y=bf_accepted] {\skewedload};
+            \addplot[ra] table[x=load, y=ra_accepted] {\skewedload};
+            \nextgroupplot[percent axis]
+            \addplot[rr] table[x=load, y=rr_utilization] {\skewedload};
+            \addplot[ff] table[x=load, y=ff_utilization] {\skewedload};
+            \addplot[bf] table[x=load, y=bf_utilization] {\skewedload};
+            \addplot[ra] table[x=load, y=ra_utilization] {\skewedload};
+            \nextgroupplot
+            \addplot[rr] table[x=load, y=rr_imbalance] {\skewedload};
+            \addplot[ff] table[x=load, y=ff_imbalance] {\skewedload};
+            \addplot[bf] table[x=load, y=bf_imbalance] {\skewedload};
+            \addplot[ra] table[x=load, y=ra_imbalance] {\skewedload};
+        \end{groupplot}
+    \end{tikzpicture}
+    \\[0.3cm]
+    \ref{algorithms}
+    \caption{Accepted demand, datacenter utilization and load imbalance against load (requested cores over the
+        hosts' cores), as means over 30 seeds of 20 hosts each.}
+    \label{fig:load}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \caption{At a load of 1.0: accepted demand and utilization (\%) and load imbalance.}
+    \label{tab:full-load}
+    \begin{tabular}{l rrr rrr}
+        \toprule
+        & \multicolumn{3}{c}{Balanced mix} & \multicolumn{3}{c}{Skewed mix} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+        Algorithm & Accepted & Utilization & Imbalance & Accepted & Utilization & Imbalance \\
+        \midrule
+        Round Robin & 73.9 & 68.9 & 0.164 & 66.2 & 66.6 & 0.172 \\
+        First Fit & 74.0 & 69.3 & 0.164 & 67.1 & 67.8 & 0.171 \\
+        Best Fit & 64.0 & 59.7 & 0.173 & 62.4 & 63.5 & 0.173 \\
+        Resource-aware & \textbf{79.8} & \textbf{74.9} & \textbf{0.132} & \textbf{72.0} & \textbf{72.8} & 0.180 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Balance Weight}
+
+Figure~\ref{fig:weight} shows resource-aware allocation with different balance weights $\lambda$, at loads from 0.8
+upwards, where the algorithms differ. A weight of 0 is Best Fit.
+
+\pgfplotstableread[col sep=comma]{data/balance-weight-balanced.csv}\balancedweight
+\pgfplotstableread[col sep=comma]{data/balance-weight-skewed.csv}\skewedweight
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+                group style={group size=2 by 1, horizontal sep=1.8cm},
+                results axis,
+                width=6.4cm,
+                xmin=-0.4, xmax=8.4, xtick={0, 1, 2, 3, 5, 8},
+                xlabel={Balance weight $\lambda$},
+            ]
+            \nextgroupplot[title={Accepted demand}, percent axis,
+                legend to name=mixes, legend columns=2,
+                legend style={draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=0.6cm}}]
+            \addplot[ra] table[x=balance_weight, y=accepted] {\balancedweight}; \addlegendentry{Balanced mix}
+            \addplot[ra, dashed, mark options={solid, fill=white}] table[x=balance_weight, y=accepted]
+                {\skewedweight}; \addlegendentry{Skewed mix}
+            \nextgroupplot[title={Load imbalance}]
+            \addplot[ra] table[x=balance_weight, y=imbalance] {\balancedweight};
+            \addplot[ra, dashed, mark options={solid, fill=white}] table[x=balance_weight, y=imbalance]
+                {\skewedweight};
+        \end{groupplot}
+    \end{tikzpicture}
+    \\[0.3cm]
+    \ref{mixes}
+    \caption{Resource-aware allocation against its balance weight, at loads of 0.8 to 1.4 pooled; $\lambda = 0$ is Best
+        Fit and the default is $\lambda = 3$.}
+    \label{fig:weight}
+\end{figure}
+
+\subsection{Decision Time}
+
+Every algorithm decides in under a microsecond per request (medians over all runs): First Fit in 0.48~\si{\micro
+\second}, Best Fit in 0.65, Round Robin in 0.67 and resource-aware in 0.77~\si{\micro\second}. Scoring every candidate
+costs resource-aware little, and all four are negligible next to creating the VM.
