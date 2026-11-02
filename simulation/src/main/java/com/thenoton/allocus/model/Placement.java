@@ -11,16 +11,26 @@ import java.util.Map;
 public final class Placement {
     private final Map<String, String> hostByRequest;
     private final long decisionNanos;
+    private final List<Decision> decisions;
 
     /** @param hostByRequest request names to host names, in arrival order; {@code null} for a rejected request */
     public Placement(Map<String, String> hostByRequest) {
-        this(hostByRequest, 0);
+        this(hostByRequest, 0, Collections.<Decision>emptyList());
     }
 
-    /** @param decisionNanos how long the algorithm took to decide all the placements */
-    public Placement(Map<String, String> hostByRequest, long decisionNanos) {
+    /**
+     * @param decisionNanos how long the algorithm took to decide all the placements
+     * @param decisions how each request was decided, if they were recorded
+     */
+    public Placement(Map<String, String> hostByRequest, long decisionNanos, List<Decision> decisions) {
         this.hostByRequest = Collections.unmodifiableMap(new LinkedHashMap<>(hostByRequest));
         this.decisionNanos = decisionNanos;
+        this.decisions = Collections.unmodifiableList(new ArrayList<>(decisions));
+    }
+
+    /** How each request was decided, in arrival order; empty unless the run recorded decisions. */
+    public List<Decision> decisions() {
+        return decisions;
     }
 
     /** How long the algorithm took to decide all the placements, in nanoseconds. */

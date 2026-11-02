@@ -30,6 +30,16 @@ public final class Simulation {
      * @param policyFactory builds the policy for the datacenter's hosts, such as {@code FirstFit::new}
      */
     public static Placement run(Scenario scenario, Function<List<Host>, ? extends AllocationPolicy> policyFactory) {
+        return run(scenario, policyFactory, false);
+    }
+
+    /** Like {@link #run}, also recording how every request was decided, in {@link Placement#decisions()}. */
+    public static Placement trace(Scenario scenario, Function<List<Host>, ? extends AllocationPolicy> policyFactory) {
+        return run(scenario, policyFactory, true);
+    }
+
+    private static Placement run(
+            Scenario scenario, Function<List<Host>, ? extends AllocationPolicy> policyFactory, boolean record) {
         Log.disable();
         CloudSim.init(1, Calendar.getInstance(), false);
 
@@ -38,6 +48,11 @@ public final class Simulation {
             hosts.add(CloudSimFactory.host(id, scenario.hosts().get(id)));
         }
         AllocationPolicy policy = policyFactory.apply(hosts);
+        if (record) {
+            policy.recordDecisions(
+                    host -> scenario.hosts().get(host.getId()).name(),
+                    vm -> scenario.requests().get(vm.getId()).name());
+        }
         createDatacenter(hosts, policy);
 
         DatacenterBroker broker = createBroker();
@@ -57,7 +72,7 @@ public final class Simulation {
                     host == null ? null : scenario.hosts().get(host.getId()).name();
             hostByRequest.put(scenario.requests().get(id).name(), hostName);
         }
-        return new Placement(hostByRequest, policy.decisionNanos());
+        return new Placement(hostByRequest, policy.decisionNanos(), policy.decisions());
     }
 
     private static void createDatacenter(List<Host> hosts, AllocationPolicy policy) {

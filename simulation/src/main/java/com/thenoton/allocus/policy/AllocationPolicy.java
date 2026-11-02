@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.thenoton.allocus.policy;
 
+import com.thenoton.allocus.cloudsim.CloudSimFactory;
 import com.thenoton.allocus.cloudsim.FreeCapacity;
+import com.thenoton.allocus.model.Decision;
+import com.thenoton.allocus.model.HostOption;
+import com.thenoton.allocus.model.Resources;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import org.cloudbus.cloudsim.Host;
 import org.cloudbus.cloudsim.Vm;
 import org.cloudbus.cloudsim.VmAllocationPolicy;
@@ -18,9 +23,23 @@ public abstract class AllocationPolicy extends VmAllocationPolicy {
     private final Map<String, Host> hostOfVm = new HashMap<>();
     private final Map<String, Host> placements = new HashMap<>();
     private long decisionNanos;
+    private Function<Host, String> hostNames;
+    private Function<Vm, String> requestNames;
+    private final List<Decision> decisions = new ArrayList<>();
 
     protected AllocationPolicy(List<? extends Host> hosts) {
         super(hosts);
+    }
+
+    /** Records every decision from now on, naming hosts and VMs as given. */
+    public void recordDecisions(Function<Host, String> hostNames, Function<Vm, String> requestNames) {
+        this.hostNames = hostNames;
+        this.requestNames = requestNames;
+    }
+
+    /** The decisions recorded since {@link #recordDecisions} was called, in arrival order. */
+    public List<Decision> decisions() {
+        return decisions;
     }
 
     /**
@@ -55,7 +74,29 @@ public abstract class AllocationPolicy extends VmAllocationPolicy {
         long start = System.nanoTime();
         Host chosen = decide(vm);
         decisionNanos += System.nanoTime() - start;
+        if (hostNames != null) {
+            decisions.add(describe(vm, chosen));
+        }
         return chosen != null && allocateHostForVm(vm, chosen);
+    }
+
+    /** Every host as it stands before the VM is created, and what placing the VM there would mean. */
+    private Decision describe(Vm vm, Host chosen) {
+        List<HostOption> options = new ArrayList<>();
+        for (Host host : this.<Host>getHostList()) {
+            boolean fits = FreeCapacity.fits(vm, host);
+            Resources free =
+                    new Resources(FreeCapacity.cores(host), FreeCapacity.ramMb(host) / CloudSimFactory.MB_PER_GB, (int)
+                            FreeCapacity.bandwidthMbps(host));
+            options.add(new HostOption(
+                    hostNames.apply(host),
+                    free,
+                    fits,
+                    fits ? BestFit.spareAfter(vm, host) : null,
+                    fits ? ResourceAware.imbalanceAfter(vm, host) : null,
+                    fits ? score(vm, host) : null));
+        }
+        return new Decision(requestNames.apply(vm), options, chosen == null ? null : hostNames.apply(chosen));
     }
 
     private Host decide(Vm vm) {
