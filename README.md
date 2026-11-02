@@ -101,7 +101,10 @@ Allocus/
 │   ├── walkthrough.py          # the reference scenario, decision by decision
 │   └── results.py              # charts of the experiment results
 ├── results/                    # experiment results as CSV
-├── tools/git-hooks/            # scripts used by the git hooks
+├── report/                     # the technical report, in LaTeX
+├── tools/
+│   ├── build-report.sh         # builds the report in a TeX Live container
+│   └── git-hooks/              # scripts used by the git hooks
 ├── .pre-commit-config.yaml     # git hooks, run through prek
 └── pyproject.toml              # notebooks and development tools, managed by uv
 ```
@@ -160,6 +163,20 @@ From the repository root, step through the reference scenario, or chart the expe
 ```bash
 uv run marimo edit notebooks/walkthrough.py
 uv run marimo edit notebooks/results.py
+```
+
+### Report
+
+The report builds into `report/main.pdf` inside a TeX Live container, so it needs [Podman](https://podman.io/) rather than a TeX installation. The first build also builds the container image:
+
+```bash
+tools/build-report.sh
+```
+
+The title page carries the institute's seal when `report/figures/bit-mesra.png` is present. It isn't part of the repository; to include it:
+
+```bash
+curl -o report/figures/bit-mesra.png https://upload.wikimedia.org/wikipedia/en/d/d2/Birla_Institute_of_Technology_Mesra.png
 ```
 
 ### Editors
