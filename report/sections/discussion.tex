@@ -1,2 +1,40 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \section{Analysis and Discussion}
+
+\paragraph{What worked:} Under pressure, from a load of 0.8 upwards, resource-aware allocation places the largest
+share of the requested resources and reaches the highest utilization on both mixes (Figure~\ref{fig:load}). The
+reason is stranded capacity. Best Fit always picks the host it would leave with the least spare capacity in total,
+which happily fills one resource of a host while others stay free: in Table~\ref{tab:per-host}, Best Fit leaves H2
+with all its memory and 83\% of its cores in use, but only 63\% of its bandwidth. Repeated over many requests, hosts
+run out of one resource while the rest of their capacity can no longer be used, and Best Fit places the smallest
+share of the demand of all four algorithms (64.0\% at full load on the balanced mix). The balance penalty keeps each
+host's resources evenly used, so what remains stays usable by requests of any shape: at full load on the balanced mix,
+resource-aware places 79.8\% of the demand and uses 74.9\% of the datacenter. Figure~\ref{fig:weight} confirms that the
+penalty is what makes the difference: a weight of 1 or less behaves like Best Fit, and the gain appears from 2.
+
+\paragraph{What did not:} On the four given requests resource-aware rejects R4, like First Fit. It sends R2 to H1
+rather than to H2, which would have been left lopsided with two thirds of its cores but a fifth of its memory in use;
+that leaves no host with the six free cores R4 needs. Best Fit places R4 only because filling the smallest hosts first
+happens to keep H1 empty, and Round Robin only because of the order of the turns. Each algorithm decides when a
+request arrives, so none can know that the largest request comes last. A single small example cannot rank the
+algorithms; only many workloads can.
+
+\paragraph{Trends:} At a load of 0.6 almost everything fits and the algorithms barely differ. From 0.8 the differences
+open up, and above 1.0 accepted demand falls for every algorithm as capacity runs out, while utilization levels off:
+near 75\% for resource-aware against 60\% for Best Fit on the balanced mix. Round Robin and First Fit end up close
+together: both ignore how much of each resource a candidate has, one spreading requests over the hosts and the other
+filling the first ones.
+
+\paragraph{Two kinds of balance:} The balance penalty evens out the resources \emph{within} a host, while the load
+imbalance metric measures the spread \emph{across} hosts. On the balanced mix the two agree, and resource-aware has
+the lowest load imbalance from a load of 0.8. On the skewed mix they do not: at loads up to 1.0 resource-aware has the
+highest load imbalance (0.180 at full load), because packing hosts evenly fills some of them while others stay idle,
+and only from 1.2, when every host is busy, does it match the others. Raising the weight beyond 3 adds little demand
+(1.3 and 0.9 percentage points more at 5 and 8 on the balanced mix) while load imbalance rises again, which is why 3
+is the default.
+
+\paragraph{Limitations:} The workloads are synthetic, with request shapes drawn uniformly, not real traces. Placement
+is static: VMs never finish, leave or migrate. Only three resources are compared, every core has the same speed, and
+time-shared or over-subscribed hosts are not studied. The balance weight was chosen on these workloads. Decision times
+depend on the machine and include the Java virtual machine warming up. Finally, the results rely on counting free
+cores outside CloudSim, since its own counts are wrong for space-shared hosts.
