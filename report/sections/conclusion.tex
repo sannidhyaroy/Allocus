@@ -1,2 +1,20 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \section{Conclusion and Future Scope}
+
+Round Robin, First Fit, Best Fit and resource-aware allocation were implemented as VM allocation policies in
+CloudSim~5.0. On the four given requests, Round Robin and Best Fit place all four and use 72.2\% of the datacenter's
+cores, 69.2\% of its memory and 59.1\% of its bandwidth, while First Fit and resource-aware reject the six-core
+request that arrives last. On 3,300 simulations of generated workloads, resource-aware allocation places the largest
+share of the requested resources and reaches the highest utilization at every load from 0.8 upwards, on both mixes,
+and Best Fit, which leaves hosts lopsided, does worst. Looking at every resource of a host pays off once the
+datacenter is under pressure, at a cost of under a microsecond per decision, and a single small example is not enough
+to tell the algorithms apart.
+
+\paragraph{Future scope:}
+\begin{itemize}
+    \item VMs that finish and leave, and migration to consolidate the remaining ones~\cite{beloglazov2012consolidation}.
+    \item Placing a batch of requests at once, largest first, which would place R4 in the reference scenario.
+    \item Real workload traces instead of uniformly drawn shapes.
+    \item More resources, such as disk and accelerators, and hosts with cores of different speeds.
+    \item Time-shared and over-subscribed hosts, and a balance weight that adapts to the workload.
+\end{itemize}
