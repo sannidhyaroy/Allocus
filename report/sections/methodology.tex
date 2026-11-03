@@ -69,17 +69,17 @@ be what the request needs, $C_{h,k}$ the host's capacity and $F_{h,k}$ what it h
 taken in host order, and a request with $H(r) = \emptyset$ is rejected.
 
 \begin{description}
-    \item[Round Robin] The hosts take turns: a pointer remembers the host after the one the previous request went
+    \item[Round Robin:] The hosts take turns: a pointer remembers the host after the one the previous request went
         to, and the request goes to the first candidate from that pointer onwards, wrapping around.
-    \item[First Fit] The first candidate in host order.
-    \item[Best Fit] The candidate the request would leave with the least spare capacity, so that hosts fill up
+    \item[First Fit:] The first candidate in host order.
+    \item[Best Fit:] The candidate the request would leave with the least spare capacity, so that hosts fill up
         before emptier ones are used:
         \begin{equation}
             \text{spare}(h, r) = \sum_k \frac{F_{h,k} - r_k}{C_{h,k}}.
         \end{equation}
         Each resource counts as a fraction of the host's capacity, so that one resource's unit, such as Mbps, does
         not outweigh the others.
-    \item[Resource-aware] Best Fit with a penalty for leaving the host's resources unevenly used. With
+    \item[Resource-aware:] Best Fit with a penalty for leaving the host's resources unevenly used. With
         $u_{h,k} = 1 - (F_{h,k} - r_k) / C_{h,k}$ the share of resource $k$ in use after placement and
         $\sigma_k$ the standard deviation over the three resources,
         \begin{equation}

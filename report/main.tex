@@ -21,6 +21,13 @@
 
 \addbibresource{references.bib}
 
+% Section numbers end in a full stop, as "1." and "1.1.", in the headings and in the contents.
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\let\plainnumberline\numberline
+\renewcommand{\numberline}[1]{\plainnumberline{#1.}}
+\makeatother
+
 % The red of the institute's seal.
 \definecolor{seal}{HTML}{D83D41}
 

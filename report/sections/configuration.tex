@@ -27,15 +27,15 @@ choice of host matters. The requests arrive in the order R1 to R4.
 \subsection{Modelling in CloudSim}
 
 \begin{itemize}
-    \item \textbf{CPU.} Each core is a CloudSim processing element (PE) of 1000~MIPS, and hosts use
+    \item \textbf{CPU:} Each core is a CloudSim processing element (PE) of 1000~MIPS, and hosts use
         \texttt{VmSchedulerSpaceShared}, which gives each core a VM asks for a whole core of the host, so a request
         for six CPUs reserves six cores. With all cores equally fast, a time-shared scheduler would accept the same
         placements; space sharing is chosen because it matches the meaning of the request.
-    \item \textbf{Memory and bandwidth.} Memory is converted from GB to MB and reserved by
+    \item \textbf{Memory and bandwidth:} Memory is converted from GB to MB and reserved by
         \texttt{RamProvisionerSimple}; bandwidth is reserved in Mbps by \texttt{BwProvisionerSimple}.
-    \item \textbf{Storage.} Hosts have far more storage than the VMs need, since storage is not one of the compared
+    \item \textbf{Storage:} Hosts have far more storage than the VMs need, since storage is not one of the compared
         resources.
-    \item \textbf{No cloudlets.} Only placement is studied, so the VMs run no tasks (Section~\ref{sec:implementation}
+    \item \textbf{No cloudlets:} Only placement is studied, so the VMs run no tasks (Section~\ref{sec:implementation}
         explains a further reason).
 \end{itemize}
 
@@ -43,13 +43,13 @@ choice of host matters. The requests arrive in the order R1 to R4.
 
 To compare the algorithms beyond four requests, workloads are generated from a seed:
 \begin{itemize}
-    \item \textbf{Hosts.} 20 hosts, each drawn uniformly from six shapes: the three of Table~\ref{tab:hosts}, a larger
+    \item \textbf{Hosts:} 20 hosts, each drawn uniformly from six shapes: the three of Table~\ref{tab:hosts}, a larger
         general-purpose host (16 cores, 32 GB, 100 Mbps), a memory-rich one (8, 32, 20) and a CPU- and
         bandwidth-rich one (16, 8, 60).
-    \item \textbf{Requests.} Drawn uniformly from a mix of shapes until the requested cores reach a \emph{load}, a
+    \item \textbf{Requests:} Drawn uniformly from a mix of shapes until the requested cores reach a \emph{load}, a
         share of all the hosts' cores, of 0.6, 0.8, 1.0, 1.2 or 1.4. Above 1.0 the datacenter is overloaded and some
         requests must be rejected. The \emph{balanced} mix uses the shapes of R1 to R4; the \emph{skewed} mix adds
         three that lean hard on one resource: memory (1 core, 16 GB, 5 Mbps), CPU (8, 2, 10) and bandwidth (2, 2, 60).
-    \item \textbf{Seeds.} 30 per load and mix. A seed draws the same hosts at every load and mix, so every algorithm is
+    \item \textbf{Seeds:} 30 per load and mix. A seed draws the same hosts at every load and mix, so every algorithm is
         compared on the same hardware.
 \end{itemize}
